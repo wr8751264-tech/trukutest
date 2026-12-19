@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>部落勇士試煉 — 七年級太魯閣語打怪 RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln base paper & ink surfaces */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper-bright: #fbf9f4;
+
+      /* Ink & Typography */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #565249;
+      --ink: #231f1b;
+      --ink-soft: #4a453e;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #cfc7b8;
+
+      /* Accents — Kiln + Truku Red/White/Black & Mountain Forest */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #3c5942;
+      --secondary-soft: #dce8de;
+      --tertiary: #a62b22;
+      --tertiary-soft: #f7e2df;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Semantic */
+      --positive: #2d6a47;
+      --positive-bg: #e1efe5;
+      --warning: #9c6216;
+      --warning-bg: #f5ebd6;
+      --focus: #a62b22;
+
+      /* Colored-pencil cultural & stage pigments */
+      --truku-red: #b53227;
+      --truku-red-deep: #7f1e17;
+      --truku-white: #f8f5ee;
+      --truku-black: #22201e;
+      --forest-deep: #254232;
+      --forest-mid: #43694d;
+      --forest-light: #7ea177;
+      --mist-sky: #dce5df;
+      --mist-blue: #9cb4b8;
+      --mountain-slate: #64787a;
+      --mountain-far: #8fa3a1;
+      --wood-dark: #4f3524;
+      --wood-mid: #7d5638;
+      --wood-light: #b88b61;
+      --bamboo-gold: #cfa15a;
+      --bamboo-pale: #e8cf97;
+      --spirit-jade: #3b8573;
+      --spirit-glow: #f2cf66;
+      --glass-bead-blue: #2b6e8c;
+      --glass-bead-amber: #d9822b;
+      --boar-brown: #5e4332;
+      --boar-fur: #7c5b46;
+      --viper-olive: #686b42;
+      --viper-tan: #b5a37a;
+      --bear-black: #2b2c30;
+      --bear-snout: #9c8876;
+      --leopard-gold: #c99b52;
+      --leopard-spot: #5c4628;
+      --guardian-gold: #d4a33b;
+      --skin-warm: #e6bfa0;
+      --skin-shadow: #cfa07e;
+
+      /* Data series */
+      --data-1: #3c5942;
+      --data-2: #a62b22;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (CJK listed first per design_foundation) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.18rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Kiln effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --rule-sumi-left: 3px solid var(--truku-red);
+      --rule-sumi: 1.5px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --shadow-paper: 0 2px 0 var(--outline-variant);
+      --shadow-card: 0 6px 20px color-mix(in srgb, var(--ink) 8%, transparent);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hand-drawn paper grain overlay using gradients */
+    body {
+      background-image:
+        radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--bamboo-pale) 28%, transparent) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, color-mix(in srgb, var(--mist-sky) 35%, transparent) 0%, transparent 45%);
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Traditional Truku Red-White-Black Diamond Pattern Strip */
+    .truku-weave-band {
+      height: 14px;
+      width: 100%;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--truku-black);
+      background-color: var(--truku-red);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent 0 7px,
+          var(--truku-white) 7px 9.5px,
+          var(--truku-black) 9.5px 12px,
+          var(--truku-white) 12px 14.5px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0 7px,
+          var(--truku-white) 7px 9.5px,
+          var(--truku-black) 9.5px 12px,
+          var(--truku-white) 12px 14.5px
+        );
+      opacity: 0.92;
+    }
+
+    /* Header Plaque */
+    .site-header {
+      position: static !important;
+      background: var(--surface-paper-bright);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-paper);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .title-totem-badge {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+    }
+
+    .title-text h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .title-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.92rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .seal-stamp {
+      border: 1.5px solid var(--tertiary);
+      color: var(--tertiary);
+      background: var(--tertiary-soft);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.45rem;
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      line-height: 1.1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--truku-black);
+      box-shadow: 0 2px 0 var(--truku-black);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--truku-red-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-forest {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--truku-black);
+      box-shadow: 0 2px 0 var(--truku-black);
+    }
+
+    .btn-forest:hover:not(:disabled) {
+      background: var(--forest-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Stage Progress Ribbon */
+    .stage-ribbon {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .stage-ribbon-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .stage-nodes {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .stage-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .stage-node.is-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .stage-node.is-active {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--tertiary) 20%, transparent);
+    }
+
+    .stage-node-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* Main Battle & Scene Stage */
+    .arena-card {
+      position: relative;
+      background: var(--surface-paper-bright);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .arena-hud {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+    }
+
+    .hud-entity {
+      display: grid;
+      gap: 6px;
+    }
+
+    .hud-entity.is-enemy {
+      text-align: right;
+    }
+
+    .hud-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hud-entity.is-enemy .hud-name-row {
+      flex-direction: row-reverse;
+    }
+
+    .hud-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .hud-hp-num {
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hp-track {
+      height: 14px;
+      background: var(--surface-container-high);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--positive);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-mid { background: var(--warning); }
+    .hp-fill.is-low { background: var(--error); }
+    .hp-fill.is-enemy { background: var(--truku-red); }
+
+    .hud-meta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-entity.is-enemy .hud-meta-row {
+      justify-content: flex-end;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background: var(--surface-paper-bright);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .hud-pill.is-gold {
+      background: var(--warning-bg);
+      border-color: var(--bamboo-gold);
+      color: var(--wood-dark);
+    }
+
+    .hud-center-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-paper-bright);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--tertiary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Scene Canvas */
+    .scene-viewport {
+      position: relative;
+      min-height: 280px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      padding: var(--space-lg) var(--space-xl) var(--space-md);
+      overflow: hidden;
+      background: var(--mist-sky);
+    }
+
+    .scene-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .actor-slot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 220px;
+    }
+
+    .actor-svg-wrap {
+      width: clamp(140px, 24vw, 215px);
+      height: clamp(140px, 24vw, 215px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--ink) 18%, transparent));
+    }
+
+    .actor-svg-wrap.is-idle {
+      animation: floatIdle 3.2s ease-in-out infinite;
+    }
+
+    .actor-svg-wrap.is-attacking {
+      transform: translateX(36px) scale(1.06);
+    }
+
+    .actor-svg-wrap.is-hit {
+      animation: hitShake 0.42s ease-in-out;
+    }
+
+    .actor-svg-wrap.is-defeated {
+      opacity: 0.25;
+      transform: translateY(16px) scale(0.9);
+    }
+
+    .actor-shadow {
+      width: 66%;
+      height: 14px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--ink) 22%, transparent);
+      margin-top: -8px;
+      z-index: 1;
+    }
+
+    /* Attack Projectile & Float Text */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .projectile-arrow {
+      position: absolute;
+      left: 24%;
+      bottom: 46%;
+      width: 110px;
+      height: 36px;
+      opacity: 0;
+      transform: translateX(0);
+    }
+
+    .projectile-arrow.is-firing {
+      animation: shootArrow 0.48s var(--ease-out) forwards;
+    }
+
+    .float-callout {
+      position: absolute;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.45rem;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--ink);
+      background: var(--surface-paper-bright);
+      box-shadow: 0 3px 0 var(--ink);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .float-callout.is-damage-enemy {
+      right: 18%;
+      top: 22%;
+      color: var(--tertiary);
+      animation: popFloat 0.95s var(--ease-out) forwards;
+    }
+
+    .float-callout.is-damage-player {
+      left: 18%;
+      top: 22%;
+      color: var(--error);
+      animation: popFloat 0.95s var(--ease-out) forwards;
+    }
+
+    .float-callout.is-heal {
+      left: 18%;
+      top: 22%;
+      color: var(--positive);
+      animation: popFloat 0.95s var(--ease-out) forwards;
+    }
+
+    /* Pouch Strip under Scene */
+    .pouch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--rule-linen);
+    }
+
+    .pouch-items {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .pouch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--surface-paper-bright);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .pouch-chip-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .pouch-use-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    /* Interactive Workspace Panel (Start / Quiz / Shop / Summary) */
+    .interaction-panel {
+      background: var(--surface-paper-bright);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Hero Picker Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .hero-option {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .hero-option:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .hero-option.is-selected {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--tertiary) 25%, transparent);
+    }
+
+    .hero-option-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0 0 4px;
+    }
+
+    .hero-option-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .start-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    /* Question & Options */
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.4;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 58px;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      background: var(--surface-paper-bright);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      box-shadow: 0 2px 0 var(--outline-variant);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 var(--outline);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--tertiary-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .feedback-box.is-win {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--forest-deep);
+    }
+
+    .feedback-box.is-hurt {
+      background: var(--tertiary-soft);
+      border-color: var(--error);
+      color: var(--truku-red-deep);
+    }
+
+    .feedback-main {
+      display: grid;
+      gap: 4px;
+    }
+
+    .feedback-headline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .feedback-detail {
+      font-size: 0.94rem;
+    }
+
+    /* Workshop Shop Grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .shop-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+    }
+
+    .shop-card-top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .shop-icon-frame {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-paper-bright);
+      border: 1.5px solid var(--outline-variant);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+
+    .shop-item-name {
+      margin: 0 0 2px;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .shop-item-price {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .shop-item-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .shop-card-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Results & Review */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .review-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .review-word {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .review-meaning {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Codex Drawer (50-word reference) */
+    .codex-panel {
+      background: var(--surface-paper-bright);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .codex-controls {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: 4px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .codex-table-wrap {
+      overflow-x: auto;
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .codex-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .codex-table th,
+    .codex-table td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-bottom: var(--rule-linen);
+    }
+
+    .codex-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    .codex-status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .codex-status-tag.is-mastered {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .codex-status-tag.is-missed {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .codex-status-tag.is-unseen {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .footer-source {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      padding: var(--space-sm) 0 var(--space-md);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Keyframes */
+    @keyframes floatIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-2deg); }
+      45% { transform: translateX(10px) rotate(2deg); }
+      70% { transform: translateX(-6px); }
+    }
+
+    @keyframes shootArrow {
+      0% { opacity: 1; transform: translateX(0) scale(0.95); }
+      85% { opacity: 1; transform: translateX(310px) scale(1.05); }
+      100% { opacity: 0; transform: translateX(350px) scale(1.1); }
+    }
+
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(0px) scale(1.04); }
+      80% { opacity: 1; transform: translateY(-16px) scale(1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.95); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-sm); }
+      .arena-hud { grid-template-columns: 1fr; gap: var(--space-sm); }
+      .hud-center-badge { order: -1; }
+      .hud-entity.is-enemy { text-align: left; }
+      .hud-entity.is-enemy .hud-name-row { flex-direction: row; }
+      .hud-entity.is-enemy .hud-meta-row { justify-content: flex-start; }
+      .scene-viewport { padding: var(--space-md) var(--space-sm) var(--space-sm); min-height: 220px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .seal-stamp { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG Colored-Pencil Filters & Reusable Symbols -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="pencil-texture" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <pattern id="pencil-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="var(--ink)" stroke-opacity="0.08" stroke-width="1.2" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <main class="page-grid">
+    <!-- Top Wooden & Truku Woven Title Plaque -->
+    <header class="site-header">
+      <div class="truku-weave-band" aria-hidden="true"></div>
+      <div class="header-main">
+        <div class="title-group">
+          <div class="title-totem-badge" aria-hidden="true">
+            <!-- Truku Ancestral Eye (Dowriq Utux) Diamond Crest SVG -->
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <polygon points="32,3 61,32 32,61 3,32" fill="var(--truku-red)" stroke="var(--truku-black)" stroke-width="2.5" stroke-linejoin="round" />
+              <polygon points="32,11 53,32 32,53 11,32" fill="var(--truku-white)" stroke="var(--truku-black)" stroke-width="2" />
+              <polygon points="32,19 45,32 32,45 19,32" fill="var(--truku-black)" />
+              <polygon points="32,25 39,32 32,39 25,32" fill="var(--spirit-glow)" />
+              <circle cx="32" cy="32" r="2.6" fill="var(--truku-red)" />
+            </svg>
+          </div>
+          <div class="title-text">
+            <h1>
+              <span>部落勇士試煉</span>
+              <span class="seal-stamp" aria-hidden="true">太魯閣語</span>
+            </h1>
+            <p class="title-subtitle">七年級太魯閣語單字詞打怪 RPG・山林神獸五關挑戰（50 題題庫）</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-sound" class="btn btn-secondary" onclick="toggleSound()">
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            <span id="sound-label">音效：開啟</span>
+          </button>
+          <button type="button" id="btn-codex" class="btn btn-secondary" onclick="toggleCodex()">
+            <i data-lucide="book-open" width="18" height="18" aria-hidden="true"></i>
+            <span>單字圖鑑 (50)</span>
+          </button>
+          <button type="button" id="btn-restart" class="btn btn-ghost" onclick="handleRestartClick(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>重新開始</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Stage Progression Ribbon -->
+    <nav class="stage-ribbon" aria-label="試煉關卡進度">
+      <span class="stage-ribbon-title">試煉旅程・5 大神獸</span>
+      <div class="stage-nodes" id="stage-nodes">
+        <span class="stage-node is-active" data-stage="1"><span class="stage-node-num">01</span> 山豬</span>
+        <span class="stage-node" data-stage="2"><span class="stage-node-num">02</span> 百步蛇</span>
+        <span class="stage-node" data-stage="3"><span class="stage-node-num">03</span> 黑熊</span>
+        <span class="stage-node" data-stage="4"><span class="stage-node-num">04</span> 雲豹</span>
+        <span class="stage-node" data-stage="5"><span class="stage-node-num">05</span> 祖靈守護神</span>
+      </div>
+    </nav>
+
+    <!-- Optional 50-Word Codex Drawer -->
+    <section id="codex-panel" class="codex-panel is-hidden" aria-label="太魯閣語 50 題單字圖鑑">
+      <div class="panel-header">
+        <div>
+          <span class="panel-kicker">單字詞題庫總覽</span>
+          <h2 class="panel-title">太魯閣語 50 詞彙圖鑑與作答紀錄</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleCodex()">關閉圖鑑</button>
+      </div>
+      <div class="codex-controls">
+        <div class="field-group">
+          <label for="codex-search" class="field-label">搜尋單字或中文詞義</label>
+          <input id="codex-search" class="text-input" type="text" placeholder="輸入太魯閣語或中文，例如：karat、天氣、百..." oninput="renderCodexTable()">
+        </div>
+        <div class="field-group" style="max-width: 220px;">
+          <label for="codex-filter" class="field-label">狀態篩選</label>
+          <select id="codex-filter" class="text-input" onchange="renderCodexTable()">
+            <option value="all">全部 50 題</option>
+            <option value="missed">曾答錯待複習</option>
+            <option value="mastered">已答對熟記</option>
+            <option value="unseen">尚未挑戰</option>
+          </select>
+        </div>
+      </div>
+      <div class="codex-table-wrap">
+        <table class="codex-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>題目</th>
+              <th>正確答案</th>
+              <th>本機練習狀態</th>
+            </tr>
+          </thead>
+          <tbody id="codex-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visual RPG Arena Card -->
+    <section class="arena-card" aria-label="戰鬥舞台與角色狀態">
+      <!-- Top HUD -->
+      <div class="arena-hud">
+        <!-- Player HUD -->
+        <div class="hud-entity">
+          <div class="hud-name-row">
+            <span class="hud-name" id="hud-player-name">少年獵人・達固</span>
+            <span class="hud-hp-num" id="hud-player-hp-text">100 / 100 HP</span>
+          </div>
+          <div class="hp-track" role="progressbar" aria-label="勇士生命值" aria-valuemin="0" aria-valuemax="100" id="player-hp-bar-wrap">
+            <div class="hp-fill" id="player-hp-fill" style="width:100%;"></div>
+          </div>
+          <div class="hud-meta-row">
+            <span class="hud-pill is-gold" id="hud-beads">
+              <!-- Millet & Shell Beads inline SVG icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="12" r="6" fill="var(--bamboo-gold)" stroke="var(--ink)" stroke-width="1.6" />
+                <circle cx="15" cy="12" r="5" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.6" />
+                <circle cx="15" cy="12" r="1.5" fill="var(--truku-red)" />
+              </svg>
+              <span>小米貝珠：<strong id="hud-beads-val">0</strong></span>
+            </span>
+            <span class="hud-pill">攻擊力：<strong id="hud-atk-val">20</strong></span>
+            <span class="hud-pill" id="hud-combo-pill">連擊：<strong id="hud-combo-val">0</strong></span>
+          </div>
+        </div>
+
+        <div class="hud-center-badge" id="hud-stage-badge">準備出發</div>
+
+        <!-- Enemy HUD -->
+        <div class="hud-entity is-enemy">
+          <div class="hud-name-row">
+            <span class="hud-name" id="hud-enemy-name">第 1 關・台灣山豬</span>
+            <span class="hud-hp-num" id="hud-enemy-hp-text">60 / 60 HP</span>
+          </div>
+          <div class="hp-track" role="progressbar" aria-label="神獸生命值" aria-valuemin="0" aria-valuemax="60" id="enemy-hp-bar-wrap">
+            <div class="hp-fill is-enemy" id="enemy-hp-fill" style="width:100%;"></div>
+          </div>
+          <div class="hud-meta-row">
+            <span class="hud-pill" id="hud-enemy-trait">守護：晨曦林徑</span>
+            <span class="hud-pill" id="hud-enemy-dmg">反擊：-15 HP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-Drawn Colored-Pencil Scene Viewport -->
+      <div class="scene-viewport" id="scene-viewport">
+        <!-- Dynamic Background SVG -->
+        <div id="scene-bg-layer" class="scene-bg-svg" aria-hidden="true"></div>
+
+        <!-- Left Actor: Truku Warrior -->
+        <div class="actor-slot">
+          <div id="player-sprite" class="actor-svg-wrap is-idle"></div>
+          <div class="actor-shadow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right Actor: Guardian Beast or Workshop Craft -->
+        <div class="actor-slot">
+          <div id="enemy-sprite" class="actor-svg-wrap is-idle"></div>
+          <div class="actor-shadow" aria-hidden="true"></div>
+        </div>
+
+        <!-- FX Layer: Flying Arrow / Musical Wave + Floating Damage -->
+        <div class="fx-layer" id="fx-layer" aria-hidden="true">
+          <svg id="projectile-arrow" class="projectile-arrow" viewBox="0 0 120 40">
+            <!-- Spirit Arrow + Flute Wind Ribbon -->
+            <path d="M5,20 Q35,8 65,20 T105,20" fill="none" stroke="var(--spirit-glow)" stroke-width="3" stroke-dasharray="6 4" />
+            <line x1="16" y1="20" x2="96" y2="20" stroke="var(--wood-dark)" stroke-width="4" stroke-linecap="round" />
+            <polygon points="94,12 115,20 94,28" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M16,20 L6,13 L14,20 L6,27 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.4" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Quick Pouch & Buff Status Bar -->
+      <div class="pouch-bar">
+        <div class="pouch-items">
+          <div class="pouch-chip" title="隨時飲用恢復 35 HP">
+            <svg class="pouch-chip-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x="11" y="6" width="14" height="24" rx="3" fill="var(--forest-light)" stroke="var(--ink)" stroke-width="1.8" />
+              <line x1="11" y1="15" x2="25" y2="15" stroke="var(--truku-red)" stroke-width="2.5" />
+              <circle cx="18" cy="22" r="2.5" fill="var(--mist-sky)" />
+            </svg>
+            <span>山泉水竹筒：<strong id="pouch-potion-val">0</strong></span>
+            <button type="button" id="btn-use-potion" class="btn btn-forest pouch-use-btn" onclick="usePotionFromPouch()" disabled>飲用 +35 HP</button>
+          </div>
+          <div class="pouch-chip" title="每顆永久提升 10 點攻擊力">
+            <svg class="pouch-chip-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="10" fill="var(--glass-bead-blue)" stroke="var(--ink)" stroke-width="1.8" />
+              <path d="M12,18 Q18,12 24,18 Q18,24 12,18 Z" fill="var(--spirit-glow)" />
+              <circle cx="18" cy="18" r="2" fill="var(--truku-red)" />
+            </svg>
+            <span>祖靈琉璃珠：<strong id="pouch-bead-val">0</strong></span>
+          </div>
+          <div class="pouch-chip" title="HP 歸零時自動復活並恢復 50 HP">
+            <svg class="pouch-chip-icon" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M26,7 C18,9 12,18 10,29 C16,26 23,20 26,7 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" />
+              <path d="M15,21 L22,12" stroke="var(--truku-red)" stroke-width="2" />
+            </svg>
+            <span>祈福鷹羽符：<strong id="pouch-feather-val">0</strong></span>
+          </div>
+        </div>
+        <div id="question-counter-badge" class="stage-ribbon-title">題庫進度：0 / 50 題</div>
+      </div>
+    </section>
+
+    <!-- Dynamic Interaction Panel (Start / Battle Quiz / Workshop Shop / Result Summary) -->
+    <section class="interaction-panel" id="interaction-panel" aria-live="polite">
+      <!-- Screen 1: Start & Hero Selection -->
+      <div id="screen-start">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">步驟一・選擇你的太魯閣族小勇士</span>
+            <h2 class="panel-title">踏上中央山脈神木試煉之路</h2>
+          </div>
+        </div>
+        <p style="margin:0 0 var(--space-sm); color: var(--on-surface-variant);">
+          依序挑戰 <strong>山豬、百步蛇、黑熊、雲豹</strong> 與 <strong>祖靈試煉守護神</strong> 五大關卡！答對題庫單字即可吹奏獵笛、射出神箭並獲得小米／貝珠；過關後可在部落工坊採買補給。
+        </p>
+
+        <div class="hero-grid" role="radiogroup" aria-label="選擇勇士角色">
+          <button type="button" class="hero-option is-selected" id="pick-hunter" onclick="selectHero('hunter')">
+            <div id="preview-hunter" style="width:92px; height:92px;"></div>
+            <div>
+              <h3 class="hero-option-title">少年獵人・達固 (Daku)</h3>
+              <p class="hero-option-desc">頭戴雄鷹尾羽與紅白黑菱形織紋頭帶，手持木弓與竹獵笛，以精準神箭守護部落榮耀。</p>
+            </div>
+          </button>
+          <button type="button" class="hero-option" id="pick-shaman" onclick="selectHero('shaman')">
+            <div id="preview-shaman" style="width:92px; height:92px;"></div>
+            <div>
+              <h3 class="hero-option-title">少女巫師學徒・莉瓦 (Liwa)</h3>
+              <p class="hero-option-desc">身披傳統紅白黑菱紋織布披肩，配戴琉璃珠串與星羽竹笛，召喚祖靈光芒淨化試煉神獸。</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary" onclick="startNewGame()">
+            <i data-lucide="swords" width="18" height="18" aria-hidden="true"></i>
+            <span>開始全新試煉（100 HP 出發）</span>
+          </button>
+          <button type="button" id="btn-resume" class="btn btn-forest is-hidden" onclick="resumeSavedGame()">
+            <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+            <span id="resume-label">繼續上次的試煉</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 2: Battle Quiz -->
+      <div id="screen-battle" class="is-hidden">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker" id="battle-kicker">第 1 關・第 1 題</span>
+            <h2 class="panel-title" id="battle-subtitle">回答太魯閣語單字詞，發動獵笛神箭攻擊！</h2>
+          </div>
+          <span class="hud-pill" id="battle-streak-note">答對獎勵：15+ 貝珠</span>
+        </div>
+
+        <p class="question-prompt" id="question-text">「karat」的中文意思是什麼？</p>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div id="feedback-box" class="feedback-box is-hidden">
+          <div class="feedback-main">
+            <span class="feedback-headline" id="feedback-headline"></span>
+            <span class="feedback-detail" id="feedback-detail"></span>
+          </div>
+          <button type="button" id="btn-next-turn" class="btn btn-primary" onclick="advanceBattleTurn()">繼續下一題</button>
+        </div>
+      </div>
+
+      <!-- Screen 3: Tribal Workshop (Shop) -->
+      <div id="screen-shop" class="is-hidden">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker" id="shop-kicker">關卡突破・進入部落工坊（獵寮）</span>
+            <h2 class="panel-title" id="shop-title">火塘邊的休憩與補給整備</h2>
+          </div>
+          <span class="hud-pill is-gold">持有小米貝珠：<strong id="shop-beads-val">0</strong></span>
+        </div>
+        <p id="shop-welcome" style="margin:0 0 var(--space-sm); color: var(--on-surface-variant);"></p>
+
+        <div class="shop-grid">
+          <!-- Item 1: Mountain Spring Bamboo Flask -->
+          <article class="shop-card">
+            <div class="shop-card-top">
+              <div class="shop-icon-frame" id="shop-icon-potion"></div>
+              <div>
+                <h3 class="shop-item-name">山泉水竹筒（回血藥水）</h3>
+                <div class="shop-item-price">25 小米貝珠</div>
+              </div>
+            </div>
+            <p class="shop-item-desc">取自中央山脈潔淨溪泉，飲用後立即恢復 <strong>35 HP</strong>（也可存入行囊於戰鬥中使用，最多攜帶 3 瓶）。</p>
+            <div class="shop-card-actions">
+              <button type="button" class="btn btn-forest" id="buy-potion-now" onclick="buyItem('potion', true)">購買並飲用 (+35 HP)</button>
+              <button type="button" class="btn btn-secondary" id="buy-potion-bag" onclick="buyItem('potion', false)">存入行囊</button>
+            </div>
+          </article>
+
+          <!-- Item 2: Ancestral Glass Bead -->
+          <article class="shop-card">
+            <div class="shop-card-top">
+              <div class="shop-icon-frame" id="shop-icon-bead"></div>
+              <div>
+                <h3 class="shop-item-name">祖靈琉璃珠（攻擊水晶）</h3>
+                <div class="shop-item-price">35 小米貝珠</div>
+              </div>
+            </div>
+            <p class="shop-item-desc">閃耀青藍與琥珀微光的部落聖珠，裝備後本趟試煉每次答對的攻擊力永久 <strong>+10 點</strong>！</p>
+            <div class="shop-card-actions">
+              <button type="button" class="btn btn-primary" id="buy-bead" onclick="buyItem('bead', false)">購買強化 (+10 攻擊)</button>
+            </div>
+          </article>
+
+          <!-- Item 3: Blessed Eagle Feather Talisman -->
+          <article class="shop-card">
+            <div class="shop-card-top">
+              <div class="shop-icon-frame" id="shop-icon-feather"></div>
+              <div>
+                <h3 class="shop-item-name">祈福鷹羽護身符（復活符）</h3>
+                <div class="shop-item-price">45 小米貝珠</div>
+              </div>
+            </div>
+            <p class="shop-item-desc">紅黑織線繫住的雄鷹祈福羽，當 HP 歸零時自動發動祖靈庇佑復活並恢復 <strong>50 HP</strong>（最多持有 2 枚）。</p>
+            <div class="shop-card-actions">
+              <button type="button" class="btn btn-secondary" id="buy-feather" onclick="buyItem('feather', false)">購買護身符</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="shop-msg" style="min-height: 24px; font-weight: 600; color: var(--secondary); margin-bottom: var(--space-sm);"></div>
+
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary" id="btn-next-stage" onclick="proceedToNextStage()">
+            <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+            <span id="next-stage-btn-text">前往下一關</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 4: Final Summary / Victory / Defeat -->
+      <div id="screen-summary" class="is-hidden">
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker" id="summary-kicker">試煉結算</span>
+            <h2 class="panel-title" id="summary-title">恭喜通過五關祖靈試煉！</h2>
+          </div>
+          <span class="hud-pill is-gold" id="summary-rank-badge">S 級大勇士</span>
+        </div>
+
+        <p id="summary-story" style="margin:0 0 var(--space-md); color: var(--on-surface-variant);"></p>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-label">通過關卡</div>
+            <div class="stat-value" id="sum-stages">5 / 5</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">答對率</div>
+            <div class="stat-value" id="sum-accuracy">100%</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">最高連擊</div>
+            <div class="stat-value" id="sum-combo">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">剩餘 HP / 貝珠</div>
+            <div class="stat-value" id="sum-hp-beads">100 / 0</div>
+          </div>
+        </div>
+
+        <div id="missed-review-section">
+          <h3 style="margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-headline); font-size: 1.1rem;">本次需要複習的太魯閣語單字</h3>
+          <div class="review-list" id="missed-review-list"></div>
+        </div>
+
+        <div class="start-actions" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary" onclick="startNewGame()">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>重新挑戰試煉</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportSummaryCsv()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            <span>匯出成績單 (CSV)</span>
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="backToHeroSelect()">更換勇士角色</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      題庫來源：「太魯閣語單字詞題庫_50題_國中適用.csv」（全 50 題收錄，A 欄為正解並於每次作答隨機打亂四個選項）。本網頁為七年級文化語言練習互動工具。
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 50 題太魯閣語單字詞題庫（嚴格依來源 CSV：correct 為 A 欄，distractors 為 B、C、D 欄）
+    // =========================================================================
+    const QUESTION_BANK = [
+      { id: 1, prompt: `「karat」的中文意思是什麼？`, correct: `天氣`, distractors: [`季節`, `太陽`, `雨傘`] },
+      { id: 2, prompt: `「bgihur」的中文意思是什麼？`, correct: `風`, distractors: [`雨天`, `放晴`, `河流`] },
+      { id: 3, prompt: `「yayung」的中文意思是什麼？`, correct: `河流`, distractors: [`太陽`, `木頭`, `百合花`] },
+      { id: 4, prompt: `「srnabaw」的中文意思是什麼？`, correct: `春天`, distractors: [`夏天`, `秋天`, `冬天`] },
+      { id: 5, prompt: `「krpuhan」的中文意思是什麼？`, correct: `秋天`, distractors: [`春天`, `冬天`, `溫暖`] },
+      { id: 6, prompt: `「misan」的中文意思是什麼？`, correct: `冬天`, distractors: [`秋天`, `春天`, `天黑`] },
+      { id: 7, prompt: `「bowxi」的中文意思是什麼？`, correct: `百合花`, distractors: [`麻糬`, `地瓜`, `雨傘`] },
+      { id: 8, prompt: `「phpah」的中文意思是什麼？`, correct: `花`, distractors: [`木頭`, `香蕉`, `眼睛`] },
+      { id: 9, prompt: `「kskuy」的中文意思是什麼？`, correct: `冷（天氣）`, distractors: [`熱（天氣）`, `溫暖`, `放晴`] },
+      { id: 10, prompt: `「meuxul」的中文意思是什麼？`, correct: `溫暖`, distractors: [`寒冷`, `天黑`, `遙遠`] },
+      { id: 11, prompt: `「hidaw」的中文意思是什麼？`, correct: `太陽`, distractors: [`河流`, `天氣`, `木頭`] },
+      { id: 12, prompt: `「bubung」的中文意思是什麼？`, correct: `雨傘`, distractors: [`衣服`, `腰帶`, `鐵鎚`] },
+      { id: 13, prompt: `「emptgsa」的中文意思是什麼？`, correct: `老師`, distractors: [`醫生`, `牧師`, `清潔工`] },
+      { id: 14, prompt: `「msapuh」的中文意思是什麼？`, correct: `醫生`, distractors: [`老師`, `牧師`, `清潔工`] },
+      { id: 15, prompt: `「mtabug」的中文意思是什麼？`, correct: `牧師`, distractors: [`醫生`, `老師`, `朋友`] },
+      { id: 16, prompt: `「msksik」的中文意思是什麼？`, correct: `清潔工`, distractors: [`牧師`, `醫生`, `老師`] },
+      { id: 17, prompt: `「lupung」的中文意思是什麼？`, correct: `朋友`, distractors: [`伴侶`, `祖父`, `小孩`] },
+      { id: 18, prompt: `「hangan」的中文意思是什麼？`, correct: `名字`, distractors: [`身體`, `工作`, `種類`] },
+      { id: 19, prompt: `「matas」的中文意思是什麼？`, correct: `讀書`, distractors: [`教導`, `思考`, `走路`] },
+      { id: 20, prompt: `「ptasan tgparu」的中文意思是什麼？`, correct: `大學`, distractors: [`醫院`, `部落`, `學校`] },
+      { id: 21, prompt: `「sapah pspuhan」的中文意思是什麼？`, correct: `醫院`, distractors: [`大學`, `部落`, `商店`] },
+      { id: 22, prompt: `「tdruy」的中文意思是什麼？`, correct: `車`, distractors: [`船`, `雨傘`, `鐵鎚`] },
+      { id: 23, prompt: `「asu」的中文意思是什麼？`, correct: `船`, distractors: [`車`, `狗`, `烏龜`] },
+      { id: 24, prompt: `「skiya」的中文意思是什麼？`, correct: `飛行`, distractors: [`游泳`, `走路`, `遲到`] },
+      { id: 25, prompt: `「mqsuqi」的中文意思是什麼？`, correct: `遲到`, distractors: [`到達`, `忘記`, `忙碌`] },
+      { id: 26, prompt: `「lmnglung」的中文意思是什麼？`, correct: `思考`, distractors: [`罵`, `認識`, `遇見`] },
+      { id: 27, prompt: `「mrmun」的中文意思是什麼？`, correct: `勇敢`, distractors: [`調皮`, `可愛`, `辛苦`] },
+      { id: 28, prompt: `「knhuway」的中文意思是什麼？`, correct: `慢慢的`, distractors: [`遙遠`, `忙碌`, `昂貴`] },
+      { id: 29, prompt: `「mkray」的中文意思是什麼？`, correct: `昂貴`, distractors: [`豐富`, `強健`, `平安`] },
+      { id: 30, prompt: `「empsblaiq」的中文意思是什麼？`, correct: `平安`, distractors: [`成功`, `強健`, `高興`] },
+      { id: 31, prompt: `「dowriq」的中文意思是什麼？`, correct: `眼睛`, distractors: [`鼻子`, `耳朵`, `頭`] },
+      { id: 32, prompt: `「muhing」的中文意思是什麼？`, correct: `鼻子`, distractors: [`眼睛`, `耳朵`, `尾巴`] },
+      { id: 33, prompt: `「birat」的中文意思是什麼？`, correct: `耳朵`, distractors: [`眼睛`, `鼻子`, `身體`] },
+      { id: 34, prompt: `「tunux」的中文意思是什麼？`, correct: `頭`, distractors: [`眼睛`, `汗`, `身體`] },
+      { id: 35, prompt: `「narux」的中文意思是什麼？`, correct: `生病`, distractors: [`休息`, `嘔吐`, `拉肚子`] },
+      { id: 36, prompt: `「qowlit」的中文意思是什麼？`, correct: `老鼠`, distractors: [`蝦子`, `烏龜`, `狗`] },
+      { id: 37, prompt: `「kbowlung」的中文意思是什麼？`, correct: `蝦子`, distractors: [`烏龜`, `老鼠`, `貓`] },
+      { id: 38, prompt: `「kuluk」的中文意思是什麼？`, correct: `烏龜`, distractors: [`蝦子`, `貓`, `狗`] },
+      { id: 39, prompt: `「ngiyaw」的中文意思是什麼？`, correct: `貓`, distractors: [`狗`, `老鼠`, `尾巴`] },
+      { id: 40, prompt: `「huling」的中文意思是什麼？`, correct: `狗`, distractors: [`貓`, `烏龜`, `蝦子`] },
+      { id: 41, prompt: `「butul」的中文意思是什麼？`, correct: `糯米飯`, distractors: [`白米飯`, `麻糬`, `地瓜`] },
+      { id: 42, prompt: `「hlama」的中文意思是什麼？`, correct: `麻糬`, distractors: [`糯米飯`, `香蕉`, `地瓜`] },
+      { id: 43, prompt: `「bunga」的中文意思是什麼？`, correct: `地瓜`, distractors: [`香蕉`, `白米飯`, `麻糬`] },
+      { id: 44, prompt: `「idaw」的中文意思是什麼？`, correct: `白米飯`, distractors: [`地瓜`, `香蕉`, `肉`] },
+      { id: 45, prompt: `「ssibus」的中文意思是什麼？`, correct: `甜`, distractors: [`香味`, `餓`, `累`] },
+      { id: 46, prompt: `「工作」的太魯閣語怎麼說？`, correct: `qpahun`, distractors: [`hangan`, `lupung`, `karat`] },
+      { id: 47, prompt: `「衣服」的太魯閣語怎麼說？`, correct: `lukus`, distractors: [`habuk`, `towrah`, `bubung`] },
+      { id: 48, prompt: `「游泳」的太魯閣語怎麼說？`, correct: `trima`, distractors: [`mksa`, `skiya`, `tluung`] },
+      { id: 49, prompt: `「昨天」的太魯閣語怎麼說？`, correct: `shiga`, distractors: [`sayang`, `mgrbu`, `ska hidaw`] },
+      { id: 50, prompt: `「謝謝；慷慨」的太魯閣語怎麼說？`, correct: `mhuway`, distractors: [`mqaras`, `embiyax`, `mowda`] }
+    ];
+
+    // =========================================================================
+    // 2. 五關神獸設定（畫風一致、逐關更莊嚴神聖並融合部落圖騰光紋）
+    // =========================================================================
+    const STAGES = [
+      {
+        stageNum: 1,
+        shortName: `山豬`,
+        name: `第 1 關・台灣山豬`,
+        maxHp: 60,
+        attackDmg: 15,
+        rewardClear: 25,
+        trait: `守護：晨曦神木林`,
+        intro: `穿過部落外圍的山嵐，台灣山豬正用彎曲白獠牙磨著苔石，準備考驗你的第一關腳力！`
+      },
+      {
+        stageNum: 2,
+        shortName: `百步蛇`,
+        name: `第 2 關・百步蛇`,
+        maxHp: 80,
+        attackDmg: 18,
+        rewardClear: 35,
+        trait: `守護：迷霧蕨類谷`,
+        intro: `傳說中象徵尊貴與祖靈守護的百步蛇現身霧林，身上的菱形背紋正微微發亮。`
+      },
+      {
+        stageNum: 3,
+        shortName: `黑熊`,
+        name: `第 3 關・台灣黑熊`,
+        maxHp: 100,
+        attackDmg: 20,
+        rewardClear: 45,
+        trait: `守護：千年檜木坡`,
+        intro: `胸前掛著雪白 V 字月牙、臂纏紅白黑織帶的台灣黑熊，以沉穩厚實的山林氣場擋在路前！`
+      },
+      {
+        stageNum: 4,
+        shortName: `雲豹`,
+        name: `第 4 關・台灣雲豹`,
+        maxHp: 120,
+        attackDmg: 22,
+        rewardClear: 55,
+        trait: `守護：星嵐雲海巔`,
+        intro: `踏雲而來的台灣雲豹雙眼閃耀金青光芒，毛皮斑紋與祖靈之眼圖騰共振，氣勢非凡！`
+      },
+      {
+        stageNum: 5,
+        shortName: `祖靈守護神`,
+        name: `第 5 關・祖靈試煉守護神`,
+        maxHp: 160,
+        attackDmg: 25,
+        rewardClear: 80,
+        trait: `聖殿：祖靈之眼壇`,
+        intro: `最終試煉！頭戴雄鷹鹿角聖冠、身披紅白黑神聖光紋織袍的祖靈守護神降臨，見證你的勇氣與智慧！`
+      }
+    ];
+
+    // =========================================================================
+    // 3. 遊戲狀態管理
+    // =========================================================================
+    const DEFAULT_STATE = {
+      phase: `start`, // 'start' | 'battle' | 'shop' | 'summary'
+      hero: `hunter`, // 'hunter' | 'shaman'
+      soundOn: true,
+      playerHp: 100,
+      playerMaxHp: 100,
+      baseAtk: 20,
+      beads: 0,
+      potions: 0,
+      crystals: 0,
+      feathers: 0,
+      stageIndex: 0, // 0..4
+      enemyHp: 60,
+      combo: 0,
+      maxCombo: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      clearedStages: 0,
+      deck: [], // shuffled question IDs
+      deckCursor: 0,
+      currentQuestionId: null,
+      currentOptions: [], // [{ text, isCorrect }]
+      awaitingNext: false,
+      lastResultWin: false,
+      missedThisRun: [], // question IDs
+      codexStatus: {} // { [id]: 'mastered' | 'missed' }
+    };
+
+    let gameState = cloneState(DEFAULT_STATE);
+    let codexOpen = false;
+    let audioCtx = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 4. Web Audio 文化音效合成（無外部音訊檔）
+    // =========================================================================
+    function ensureAudio() {
+      if (!gameState.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, delay, gainVal) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `triangle`;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal || 0.12, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playFluteAttackSfx() {
+      // Pentatonic bamboo hunting flute + bow twang
+      playTone(523.25, 0.14, `sine`, 0, 0.13);
+      playTone(659.25, 0.16, `sine`, 0.08, 0.13);
+      playTone(783.99, 0.24, `triangle`, 0.16, 0.14);
+    }
+
+    function playHurtSfx() {
+      playTone(196, 0.16, `sawtooth`, 0, 0.08);
+      playTone(146.83, 0.24, `triangle`, 0.1, 0.1);
+    }
+
+    function playHealSfx() {
+      playTone(440, 0.14, `sine`, 0, 0.1);
+      playTone(554.37, 0.16, `sine`, 0.08, 0.11);
+      playTone(659.25, 0.26, `sine`, 0.16, 0.12);
+    }
+
+    function playVictorySfx() {
+      playTone(523.25, 0.15, `triangle`, 0, 0.12);
+      playTone(659.25, 0.15, `triangle`, 0.12, 0.12);
+      playTone(783.99, 0.18, `triangle`, 0.24, 0.12);
+      playTone(1046.5, 0.38, `sine`, 0.36, 0.15);
+    }
+
+    function toggleSound() {
+      gameState.soundOn = !gameState.soundOn;
+      updateSoundButton();
+      if (gameState.soundOn) playHealSfx();
+      saveState();
+    }
+
+    function updateSoundButton() {
+      const label = document.getElementById(`sound-label`);
+      if (label) label.textContent = gameState.soundOn ? `音效：開啟` : `音效：靜音`;
+    }
+
+    // =========================================================================
+    // 5. 手繪彩色鉛筆原住民文化奇幻冒險風 SVG 繪製引擎（角色、5 神獸、場景、道具）
+    // =========================================================================
+    function getHeroSvg(heroType) {
+      const isShaman = heroType === `shaman`;
+      const capeColor = isShaman ? `var(--truku-red)` : `var(--truku-white)`;
+      const tunicColor = isShaman ? `var(--truku-white)` : `var(--truku-red)`;
+      const weaponMarkup = isShaman
+        ? `<g>
+             <!-- 巫師星羽法弓與竹獵笛 -->
+             <path d="M138,66 Q165,112 138,162" fill="none" stroke="var(--wood-dark)" stroke-width="5.5" stroke-linecap="round" />
+             <line x1="138" y1="68" x2="138" y2="160" stroke="var(--truku-white)" stroke-width="1.6" />
+             <polygon points="154,114 162,107 170,114 162,121" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.5" />
+             <line x1="115" y1="126" x2="152" y2="114" stroke="var(--bamboo-gold)" stroke-width="4" stroke-linecap="round" />
+             <circle cx="128" cy="122" r="2" fill="var(--truku-black)" />
+             <circle cx="136" cy="119" r="2" fill="var(--truku-black)" />
+           </g>`
+        : `<g>
+             <!-- 獵人木弓與竹製獵笛 -->
+             <path d="M138,64 Q168,112 138,164" fill="none" stroke="var(--wood-dark)" stroke-width="6" stroke-linecap="round" />
+             <line x1="138" y1="66" x2="138" y2="162" stroke="var(--truku-white)" stroke-width="1.8" />
+             <line x1="114" y1="125" x2="148" y2="114" stroke="var(--bamboo-gold)" stroke-width="4.5" stroke-linecap="round" />
+             <circle cx="126" cy="121" r="2" fill="var(--truku-black)" />
+             <circle cx="134" cy="118" r="2" fill="var(--truku-black)" />
+           </g>`;
+
+      const hairMarkup = isShaman
+        ? `<path d="M62,74 C56,98 58,125 65,134 L126,134 C132,124 134,98 128,74 Z" fill="var(--truku-black)" stroke="var(--ink)" stroke-width="2.2" />
+           <path d="M64,72 C68,45 122,45 126,72 C112,62 78,62 64,72 Z" fill="var(--truku-black)" stroke="var(--ink)" stroke-width="2.2" />`
+        : `<path d="M64,76 C64,44 126,44 126,76 C115,63 75,63 64,76 Z" fill="var(--truku-black)" stroke="var(--ink)" stroke-width="2.2" />
+           <path d="M72,56 L78,64 L85,54 L94,63 L103,54 L110,63 L118,56" fill="none" stroke="var(--truku-black)" stroke-width="3" stroke-linecap="round" />`;
+
+      return `<svg viewBox="0 0 190 210" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+        <!-- 雙腿與傳統綁腿 -->
+        <rect x="75" y="156" width="14" height="36" rx="5" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.2" />
+        <rect x="101" y="156" width="14" height="36" rx="5" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.2" />
+        <rect x="74" y="170" width="16" height="14" rx="2" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" />
+        <rect x="100" y="170" width="16" height="14" rx="2" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" />
+        <ellipse cx="82" cy="193" rx="10" ry="5" fill="var(--wood-dark)" stroke="var(--ink)" stroke-width="2" />
+        <ellipse cx="108" cy="193" rx="10" ry="5" fill="var(--wood-dark)" stroke="var(--ink)" stroke-width="2" />
+
+        <!-- 披肩背層 -->
+        <path d="M58,108 L46,154 L142,154 L132,108 Z" fill="${capeColor}" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+
+        <!-- 傳統紅白黑織布服飾 -->
+        <path d="M67,104 L123,104 L130,162 L60,162 Z" fill="${tunicColor}" stroke="var(--ink)" stroke-width="2.3" stroke-linejoin="round" />
+        <path d="M67,104 L123,104 L130,162 L60,162 Z" fill="url(#pencil-hatch)" />
+        <!-- 胸前太魯閣族菱形祖靈之眼紋飾 -->
+        <polygon points="95,114 111,130 95,146 79,130" fill="var(--truku-black)" stroke="var(--truku-white)" stroke-width="2" />
+        <polygon points="95,121 104,130 95,139 86,130" fill="var(--truku-red)" />
+        <polygon points="95,126 99,130 95,134 91,130" fill="var(--spirit-glow)" />
+        <!-- 織布腰帶與琉璃珠掛飾 -->
+        <rect x="64" y="146" width="62" height="10" rx="2" fill="var(--truku-black)" stroke="var(--ink)" stroke-width="1.8" />
+        <polygon points="80,147 85,151 80,155 75,151" fill="var(--truku-white)" />
+        <polygon points="95,147 100,151 95,155 90,151" fill="var(--truku-red)" />
+        <polygon points="110,147 115,151 110,155 105,151" fill="var(--truku-white)" />
+
+        <!-- 手臂 -->
+        <path d="M67,108 L52,133 L62,138 L74,118" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M123,108 L138,124 L128,132 L117,118" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+
+        <!-- 琉璃珠項鍊 -->
+        <circle cx="84" cy="107" r="3.6" fill="var(--glass-bead-blue)" stroke="var(--ink)" stroke-width="1.4" />
+        <circle cx="91" cy="110" r="3.6" fill="var(--glass-bead-amber)" stroke="var(--ink)" stroke-width="1.4" />
+        <circle cx="99" cy="110" r="3.6" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="1.4" />
+        <circle cx="106" cy="107" r="3.6" fill="var(--glass-bead-blue)" stroke="var(--ink)" stroke-width="1.4" />
+
+        <!-- 頭髮背層 -->
+        ${hairMarkup}
+
+        <!-- 頭部與神情 -->
+        <ellipse cx="95" cy="80" rx="28" ry="26" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.3" />
+        <!-- 彩色鉛筆腮紅 -->
+        <ellipse cx="77" cy="87" rx="5" ry="2.8" fill="var(--truku-red)" fill-opacity="0.25" />
+        <ellipse cx="113" cy="87" rx="5" ry="2.8" fill="var(--truku-red)" fill-opacity="0.25" />
+        <!-- 靈動雙眼與堅定微笑 -->
+        <circle cx="84" cy="79" r="3.6" fill="var(--ink)" />
+        <circle cx="106" cy="79" r="3.6" fill="var(--ink)" />
+        <circle cx="85" cy="77.8" r="1.2" fill="var(--truku-white)" />
+        <circle cx="107" cy="77.8" r="1.2" fill="var(--truku-white)" />
+        <path d="M89,90 Q95,95 101,90" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+
+        <!-- 紅白黑頭帶與雄鷹羽毛 -->
+        <path d="M68,48 Q56,28 45,20 Q58,36 63,56 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M51,26 L58,38" stroke="var(--truku-black)" stroke-width="3" />
+        ${isShaman ? `<path d="M118,48 Q130,28 140,22 Q128,38 122,56 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />` : ``}
+        <rect x="65" y="54" width="60" height="11" rx="3" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="2" />
+        <polygon points="78,55 83,59.5 78,64 73,59.5" fill="var(--truku-white)" />
+        <polygon points="95,55 100,59.5 95,64 90,59.5" fill="var(--truku-black)" stroke="var(--truku-white)" stroke-width="1" />
+        <polygon points="112,55 117,59.5 112,64 107,59.5" fill="var(--truku-white)" />
+
+        <!-- 武器：木弓與竹獵笛 -->
+        ${weaponMarkup}
+      </svg>`;
+    }
+
+    function getBeastSvg(stageNum) {
+      if (stageNum === 1) {
+        // 第 1 關：台灣山豬（親切有力、彎曲獠牙、淺織紋頸帶）
+        return `<svg viewBox="0 0 210 190" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+          <!-- 林間苔石底座光紋 -->
+          <ellipse cx="106" cy="166" rx="74" ry="14" fill="var(--forest-light)" fill-opacity="0.28" stroke="var(--forest-mid)" stroke-width="1.5" stroke-dasharray="6 4" />
+          <!-- 尾巴 -->
+          <path d="M168,108 Q186,98 182,84" fill="none" stroke="var(--boar-brown)" stroke-width="4" stroke-linecap="round" />
+          <!-- 四肢 -->
+          <rect x="62" y="138" width="15" height="28" rx="4" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="90" y="140" width="14" height="26" rx="4" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="128" y="140" width="14" height="26" rx="4" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="148" y="136" width="15" height="30" rx="4" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2.2" />
+          <!-- 圓厚身軀 -->
+          <ellipse cx="114" cy="112" rx="60" ry="42" fill="var(--boar-fur)" stroke="var(--ink)" stroke-width="2.5" />
+          <ellipse cx="114" cy="112" rx="60" ry="42" fill="url(#pencil-hatch)" />
+          <!-- 背部剛毛 -->
+          <path d="M72,72 L82,58 L92,70 L103,56 L114,68 L126,58 L138,71 L150,64 L156,78" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+          <!-- 頸部紅白黑部落織紋布帶 -->
+          <path d="M72,82 Q65,112 75,142" fill="none" stroke="var(--truku-red)" stroke-width="8" stroke-linecap="round" />
+          <path d="M72,82 Q65,112 75,142" fill="none" stroke="var(--truku-white)" stroke-width="3" stroke-dasharray="4 6" />
+          <!-- 山豬頭部 -->
+          <ellipse cx="64" cy="108" rx="34" ry="28" fill="var(--boar-brown)" stroke="var(--ink)" stroke-width="2.4" />
+          <!-- 耳朵 -->
+          <path d="M62,82 L55,62 L76,76 Z" fill="var(--boar-fur)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M80,82 L88,62 L98,80 Z" fill="var(--boar-fur)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" />
+          <!-- 鼻子與微笑彎牙 -->
+          <ellipse cx="32" cy="112" rx="13" ry="11" fill="var(--skin-shadow)" stroke="var(--ink)" stroke-width="2.2" />
+          <circle cx="28" cy="110" r="2.2" fill="var(--ink)" />
+          <circle cx="36" cy="110" r="2.2" fill="var(--ink)" />
+          <path d="M40,122 Q24,118 22,102 Q31,111 43,115 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+          <!-- 聰明眼神 -->
+          <circle cx="58" cy="101" r="4" fill="var(--ink)" />
+          <circle cx="56.8" cy="99.6" r="1.4" fill="var(--truku-white)" />
+          <path d="M51,93 L65,96" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
+        </svg>`;
+      }
+
+      if (stageNum === 2) {
+        // 第 2 關：百步蛇（莊嚴三角形菱紋、微光雙角羽飾）
+        return `<svg viewBox="0 0 210 195" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+          <!-- 淡淡祖靈菱形光圈 -->
+          <polygon points="105,22 185,102 105,182 25,102" fill="none" stroke="var(--bamboo-gold)" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.7" />
+          <!-- 盤踞蛇身 -->
+          <ellipse cx="110" cy="154" rx="68" ry="20" fill="var(--viper-olive)" stroke="var(--ink)" stroke-width="2.5" />
+          <ellipse cx="112" cy="136" rx="56" ry="18" fill="var(--viper-tan)" stroke="var(--ink)" stroke-width="2.4" />
+          <path d="M74,136 C56,118 68,86 88,78" fill="none" stroke="var(--viper-olive)" stroke-width="22" stroke-linecap="round" />
+          <path d="M74,136 C56,118 68,86 88,78" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" opacity="0.35" />
+          <!-- 百步蛇標誌性三角菱形背紋 -->
+          <polygon points="78,138 90,126 102,138 90,148" fill="var(--truku-black)" stroke="var(--truku-white)" stroke-width="1.5" />
+          <polygon points="106,138 118,126 130,138 118,148" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="1.5" />
+          <polygon points="134,138 146,126 158,138 146,148" fill="var(--truku-black)" stroke="var(--truku-white)" stroke-width="1.5" />
+          <!-- 尊貴三角形蛇首 -->
+          <polygon points="56,74 88,52 122,68 106,96 64,92" fill="var(--viper-olive)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- 頭頂裝飾羽紋 -->
+          <path d="M98,55 Q115,32 128,36 Q116,48 106,58 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" />
+          <polygon points="88,63 95,70 88,77 81,70" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.4" />
+          <!-- 炯炯金眸與微翹吻端 -->
+          <ellipse cx="77" cy="73" rx="4.5" ry="5.5" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.8" />
+          <ellipse cx="77" cy="73" rx="1.6" ry="4" fill="var(--ink)" />
+          <path d="M56,74 L48,68 L56,82" fill="var(--viper-tan)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+          <path d="M52,85 L40,89 M44,87 L38,83 M44,87 L38,93" fill="none" stroke="var(--truku-red)" stroke-width="2" stroke-linecap="round" />
+        </svg>`;
+      }
+
+      if (stageNum === 3) {
+        // 第 3 關：台灣黑熊（胸前雪白 V 領、紅白黑編織臂環、森林靈環）
+        return `<svg viewBox="0 0 210 205" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+          <!-- 山林青光陣 -->
+          <circle cx="105" cy="108" r="78" fill="none" stroke="var(--forest-light)" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.65" />
+          <polygon points="105,22 188,105 105,188 22,105" fill="none" stroke="var(--truku-red)" stroke-width="1.5" opacity="0.45" />
+          <!-- 黑熊厚實雙腿與身軀 -->
+          <rect x="68" y="152" width="24" height="36" rx="8" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <rect x="118" y="152" width="24" height="36" rx="8" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <ellipse cx="105" cy="126" rx="52" ry="48" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.5" />
+          <!-- 鮮明白色 V 字領紋 -->
+          <path d="M74,104 L105,138 L136,104 L126,98 L105,121 L84,98 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- 雙臂與傳統紅白黑織紋臂環 -->
+          <path d="M58,106 Q36,126 52,148 Q64,148 70,130" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <rect x="44" y="124" width="16" height="8" rx="2" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="1.4" transform="rotate(-24 52 128)" />
+          <path d="M152,106 Q174,126 158,148 Q146,148 140,130" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <rect x="150" y="124" width="16" height="8" rx="2" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="1.4" transform="rotate(24 158 128)" />
+          <!-- 圓耳朵與黑熊頭 -->
+          <circle cx="72" cy="52" r="14" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <circle cx="72" cy="52" r="6" fill="var(--bear-snout)" />
+          <circle cx="138" cy="52" r="14" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.4" />
+          <circle cx="138" cy="52" r="6" fill="var(--bear-snout)" />
+          <ellipse cx="105" cy="76" rx="40" ry="33" fill="var(--bear-black)" stroke="var(--ink)" stroke-width="2.5" />
+          <!-- 淺棕吻部與個性眉毛 -->
+          <ellipse cx="105" cy="86" rx="16" ry="12" fill="var(--bear-snout)" stroke="var(--ink)" stroke-width="2" />
+          <ellipse cx="105" cy="82" rx="6" ry="4" fill="var(--ink)" />
+          <path d="M98,91 Q105,96 112,91" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="88" cy="71" r="4" fill="var(--truku-white)" />
+          <circle cx="88" cy="71" r="2.2" fill="var(--ink)" />
+          <circle cx="122" cy="71" r="4" fill="var(--truku-white)" />
+          <circle cx="122" cy="71" r="2.2" fill="var(--ink)" />
+          <path d="M80,63 L95,66" stroke="var(--bear-snout)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M130,63 L115,66" stroke="var(--bear-snout)" stroke-width="2.5" stroke-linecap="round" />
+        </svg>`;
+      }
+
+      if (stageNum === 4) {
+        // 第 4 關：台灣雲豹（雲塊斑紋＋部落菱形光紋、雙靈環護體）
+        return `<svg viewBox="0 0 215 205" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+          <!-- 雙重星嵐青金光環 -->
+          <circle cx="108" cy="105" r="84" fill="none" stroke="var(--spirit-jade)" stroke-width="2.5" stroke-dasharray="12 5" />
+          <polygon points="108,16 196,104 108,192 20,104" fill="none" stroke="var(--spirit-glow)" stroke-width="2" opacity="0.8" />
+          <!-- 雲豹優雅長尾 -->
+          <path d="M150,145 Q196,136 188,92 Q184,74 168,82" fill="none" stroke="var(--leopard-gold)" stroke-width="14" stroke-linecap="round" />
+          <path d="M150,145 Q196,136 188,92 Q184,74 168,82" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity="0.35" />
+          <!-- 四肢 -->
+          <rect x="64" y="140" width="14" height="44" rx="5" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="88" y="144" width="14" height="40" rx="5" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.2" />
+          <rect x="132" y="140" width="14" height="44" rx="5" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.2" />
+          <!-- 修長身軀與雲斑 -->
+          <ellipse cx="110" cy="122" rx="48" ry="30" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.4" />
+          <path d="M90,114 Q102,102 114,116 Q104,132 90,124 Z" fill="var(--leopard-spot)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="1.8" />
+          <path d="M122,116 Q134,104 144,118 Q134,134 122,126 Z" fill="var(--leopard-spot)" fill-opacity="0.45" stroke="var(--ink)" stroke-width="1.8" />
+          <!-- 胸前祖靈織紋護巾 -->
+          <polygon points="78,108 92,126 78,144 64,126" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="1.8" />
+          <polygon points="78,118 84,126 78,134 72,126" fill="var(--spirit-glow)" />
+          <!-- 雲豹頭部 -->
+          <path d="M54,60 L48,42 L68,54 Z" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.2" />
+          <path d="M94,60 L100,42 L80,54 Z" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.2" />
+          <ellipse cx="74" cy="78" rx="30" ry="25" fill="var(--leopard-gold)" stroke="var(--ink)" stroke-width="2.4" />
+          <!-- 額頭祖靈之眼印記 -->
+          <polygon points="74,58 80,65 74,72 68,65" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="1.4" />
+          <!-- 炯炯青金眼眸 -->
+          <ellipse cx="62" cy="76" rx="4.2" ry="3.5" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.6" />
+          <ellipse cx="86" cy="76" rx="4.2" ry="3.5" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.6" />
+          <circle cx="62" cy="76" r="1.8" fill="var(--ink)" />
+          <circle cx="86" cy="76" r="1.8" fill="var(--ink)" />
+          <ellipse cx="74" cy="87" rx="11" ry="8" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.6" />
+          <polygon points="70,84 78,84 74,88" fill="var(--truku-red)" />
+        </svg>`;
+      }
+
+      // 第 5 關：祖靈試煉守護神（莊嚴神聖山林之神：鹿角鷹羽冠冕、紅白黑聖袍、祖靈之眼雙重光陣）
+      return `<svg viewBox="0 0 225 220" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+        <!-- 莊嚴雙重祖靈圖騰光環 -->
+        <circle cx="112" cy="112" r="96" fill="none" stroke="var(--spirit-glow)" stroke-width="2.5" stroke-dasharray="8 4" />
+        <polygon points="112,8 214,112 112,212 10,112" fill="none" stroke="var(--truku-red)" stroke-width="2.2" />
+        <polygon points="112,22 200,112 112,198 24,112" fill="none" stroke="var(--spirit-jade)" stroke-width="2" />
+
+        <!-- 神聖織紋光袍 -->
+        <path d="M58,108 L36,196 L188,196 L166,108 Z" fill="var(--truku-black)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M68,110 L52,196 L172,196 L156,110 Z" fill="var(--truku-red)" stroke="var(--truku-white)" stroke-width="2" />
+        <path d="M84,112 L74,196 L150,196 L140,112 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1.8" />
+        <!-- 胸前巨大懸浮祖靈之眼聖紋 -->
+        <polygon points="112,118 140,146 112,174 84,146" fill="var(--truku-black)" stroke="var(--spirit-glow)" stroke-width="2.6" />
+        <polygon points="112,128 130,146 112,164 94,146" fill="var(--truku-red)" />
+        <polygon points="112,137 121,146 112,155 103,146" fill="var(--spirit-glow)" />
+
+        <!-- 鹿角與雄鷹羽冠冕 -->
+        <path d="M84,48 Q62,22 48,18 M64,31 Q66,18 74,12 M74,38 Q56,36 46,42" fill="none" stroke="var(--guardian-gold)" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M140,48 Q162,22 176,18 M160,31 Q158,18 150,12 M150,38 Q168,36 178,42" fill="none" stroke="var(--guardian-gold)" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M100,44 L94,14 L112,32 L130,14 L124,44 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+
+        <!-- 雙手護持靈光 -->
+        <circle cx="48" cy="144" r="10" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.8" />
+        <circle cx="176" cy="144" r="10" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.8" />
+
+        <!-- 莊嚴面容與紅白黑聖冠帶 -->
+        <ellipse cx="112" cy="76" rx="30" ry="28" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.4" />
+        <rect x="82" y="47" width="60" height="12" rx="3" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="2" />
+        <polygon points="112,48 118,53 112,58 106,53" fill="var(--spirit-glow)" />
+        <!-- 智慧長眉與白鬚 -->
+        <path d="M92,70 Q100,66 106,71" fill="none" stroke="var(--truku-white)" stroke-width="3" stroke-linecap="round" />
+        <path d="M132,70 Q124,66 118,71" fill="none" stroke="var(--truku-white)" stroke-width="3" stroke-linecap="round" />
+        <circle cx="99" cy="77" r="3.8" fill="var(--spirit-jade)" stroke="var(--ink)" stroke-width="1.5" />
+        <circle cx="125" cy="77" r="3.8" fill="var(--spirit-jade)" stroke="var(--ink)" stroke-width="1.5" />
+        <path d="M94,92 Q112,118 130,92 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" />
+      </svg>`;
+    }
+
+    function getSceneBackgroundSvg(phase, stageNum) {
+      if (phase === `shop`) {
+        // 溫暖木造竹編部落工坊（獵寮）背景
+        return `<svg viewBox="0 0 900 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="900" height="320" fill="var(--wood-mid)" />
+          <!-- 竹編壁面格紋 -->
+          <rect x="40" y="30" width="820" height="240" fill="var(--bamboo-pale)" fill-opacity="0.35" stroke="var(--wood-dark)" stroke-width="4" />
+          <g stroke="var(--wood-dark)" stroke-opacity="0.22" stroke-width="2">
+            <line x1="40" y1="70" x2="860" y2="70" />
+            <line x1="40" y1="110" x2="860" y2="110" />
+            <line x1="40" y1="150" x2="860" y2="150" />
+            <line x1="40" y1="190" x2="860" y2="190" />
+            <line x1="150" y1="30" x2="150" y2="270" />
+            <line x1="300" y1="30" x2="300" y2="270" />
+            <line x1="450" y1="30" x2="450" y2="270" />
+            <line x1="600" y1="30" x2="600" y2="270" />
+            <line x1="750" y1="30" x2="750" y2="270" />
+          </g>
+          <!-- 屋頂大木樑與斜桁 -->
+          <rect x="0" y="0" width="900" height="34" fill="var(--wood-dark)" />
+          <rect x="0" y="258" width="900" height="62" fill="var(--wood-dark)" />
+          <rect x="20" y="0" width="28" height="270" fill="var(--wood-dark)" />
+          <rect x="852" y="0" width="28" height="270" fill="var(--wood-dark)" />
+          <!-- 壁掛紅白黑太魯閣織布捲軸 -->
+          <rect x="380" y="42" width="140" height="125" rx="4" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="2.5" />
+          <rect x="392" y="54" width="116" height="101" fill="var(--truku-white)" stroke="var(--truku-black)" stroke-width="2" />
+          <polygon points="450,66 488,104 450,142 412,104" fill="var(--truku-black)" />
+          <polygon points="450,82 472,104 450,126 428,104" fill="var(--truku-red)" />
+          <polygon points="450,94 460,104 450,114 440,104" fill="var(--spirit-glow)" />
+          <!-- 暖色火塘微光 -->
+          <ellipse cx="450" cy="272" rx="115" ry="24" fill="var(--glass-bead-amber)" fill-opacity="0.38" />
+          <ellipse cx="450" cy="276" rx="64" ry="13" fill="var(--spirit-glow)" fill-opacity="0.55" />
+          <!-- 懸掛小米束 -->
+          <path d="M190,34 L190,78 M190,78 L178,118 M190,78 L190,122 M190,78 L202,118" stroke="var(--bamboo-gold)" stroke-width="6" stroke-linecap="round" />
+          <path d="M710,34 L710,78 M710,78 L698,118 M710,78 L710,122 M710,78 L722,118" stroke="var(--bamboo-gold)" stroke-width="6" stroke-linecap="round" />
+        </svg>`;
+      }
+
+      // 台灣高山迷霧森林與神木部落戰鬥場景背景（隨關卡逐漸莊嚴）
+      const skyBg = stageNum >= 4 ? `var(--mist-blue)` : `var(--mist-sky)`;
+      const sunGlow = stageNum === 5 ? `var(--spirit-glow)` : `var(--bamboo-pale)`;
+      return `<svg viewBox="0 0 900 320" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="900" height="320" fill="${skyBg}" />
+        <!-- 暖日 / 祖靈聖光 -->
+        <circle cx="450" cy="74" r="52" fill="${sunGlow}" fill-opacity="0.6" />
+        <circle cx="450" cy="74" r="34" fill="var(--surface-paper-bright)" fill-opacity="0.7" />
+        <!-- 中央山脈遠景層 -->
+        <polygon points="0,220 140,105 290,185 450,75 620,175 760,95 900,195 900,320 0,320" fill="var(--mountain-far)" />
+        <polygon points="0,245 190,150 340,210 520,130 700,205 900,155 900,320 0,320" fill="var(--mountain-slate)" fill-opacity="0.75" />
+        <!-- 山嵐雲霧帶 -->
+        <ellipse cx="220" cy="185" rx="220" ry="26" fill="var(--surface-paper-bright)" fill-opacity="0.55" />
+        <ellipse cx="690" cy="175" rx="240" ry="28" fill="var(--surface-paper-bright)" fill-opacity="0.55" />
+        <!-- 左右千年神木剪影與樹冠 -->
+        <rect x="28" y="20" width="44" height="240" fill="var(--wood-dark)" opacity="0.85" />
+        <rect x="828" y="10" width="48" height="250" fill="var(--wood-dark)" opacity="0.85" />
+        <circle cx="52" cy="36" r="68" fill="var(--forest-deep)" opacity="0.9" />
+        <circle cx="122" cy="24" r="52" fill="var(--forest-mid)" opacity="0.85" />
+        <circle cx="848" cy="36" r="74" fill="var(--forest-deep)" opacity="0.9" />
+        <circle cx="776" cy="24" r="54" fill="var(--forest-mid)" opacity="0.85" />
+        <!-- 林間草坡地面 -->
+        <path d="M0,242 Q260,218 460,236 T900,232 L900,320 L0,320 Z" fill="var(--forest-mid)" />
+        <path d="M0,262 Q310,246 560,258 T900,252 L900,320 L0,320 Z" fill="var(--forest-deep)" />
+        <!-- 台灣野百合 bowxi 點綴 -->
+        <g transform="translate(150,246)">
+          <line x1="0" y1="0" x2="0" y2="18" stroke="var(--forest-light)" stroke-width="2.5" />
+          <polygon points="0,-10 7,-2 0,3 -7,-2" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1" />
+        </g>
+        <g transform="translate(735,248)">
+          <line x1="0" y1="0" x2="0" y2="18" stroke="var(--forest-light)" stroke-width="2.5" />
+          <polygon points="0,-10 7,-2 0,3 -7,-2" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="1" />
+        </g>
+      </svg>`;
+    }
+
+    function getItemIconSvg(itemKey) {
+      if (itemKey === `potion`) {
+        return `<svg viewBox="0 0 64 64" width="52" height="52" filter="url(#pencil-texture)" aria-hidden="true">
+          <rect x="20" y="10" width="24" height="44" rx="5" fill="var(--forest-light)" stroke="var(--ink)" stroke-width="2.4" />
+          <ellipse cx="32" cy="11" rx="12" ry="4" fill="var(--mist-sky)" stroke="var(--ink)" stroke-width="2" />
+          <rect x="20" y="25" width="24" height="9" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="1.8" />
+          <polygon points="32,26 36,29.5 32,33 28,29.5" fill="var(--truku-white)" />
+          <path d="M16,14 Q10,20 14,25 Q20,20 16,14 Z" fill="var(--mist-blue)" stroke="var(--ink)" stroke-width="1.6" />
+        </svg>`;
+      }
+      if (itemKey === `bead`) {
+        return `<svg viewBox="0 0 64 64" width="52" height="52" filter="url(#pencil-texture)" aria-hidden="true">
+          <circle cx="32" cy="32" r="20" fill="var(--glass-bead-blue)" stroke="var(--ink)" stroke-width="2.5" />
+          <path d="M14,32 Q32,16 50,32 Q32,48 14,32 Z" fill="var(--glass-bead-amber)" stroke="var(--ink)" stroke-width="1.8" />
+          <polygon points="32,22 42,32 32,42 22,32" fill="var(--spirit-glow)" stroke="var(--ink)" stroke-width="1.6" />
+          <circle cx="32" cy="32" r="3.5" fill="var(--truku-red)" />
+          <circle cx="24" cy="21" r="2.5" fill="var(--truku-white)" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" width="52" height="52" filter="url(#pencil-texture)" aria-hidden="true">
+        <path d="M46,10 C30,14 20,28 16,52 C28,46 42,34 46,10 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M36,22 L43,26 M30,30 L38,34 M24,39 L31,42" stroke="var(--truku-black)" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="14" y1="54" x2="44" y2="14" stroke="var(--wood-dark)" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="18" y="38" width="14" height="7" rx="2" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="1.6" transform="rotate(-40 25 41)" />
+      </svg>`;
+    }
+
+    function getWorkshopMasterSvg() {
+      return `<svg viewBox="0 0 200 200" width="100%" height="100%" filter="url(#pencil-texture)" aria-hidden="true">
+        <!-- 獵寮工藝桌與竹籃 -->
+        <rect x="30" y="138" width="140" height="44" rx="6" fill="var(--wood-mid)" stroke="var(--ink)" stroke-width="2.4" />
+        <rect x="24" y="132" width="152" height="14" rx="4" fill="var(--wood-light)" stroke="var(--ink)" stroke-width="2.2" />
+        <!-- 桌上三樣補給小縮影 -->
+        <rect x="48" y="102" width="22" height="30" rx="4" fill="var(--forest-light)" stroke="var(--ink)" stroke-width="2" />
+        <circle cx="100" cy="118" r="13" fill="var(--glass-bead-blue)" stroke="var(--ink)" stroke-width="2" />
+        <polygon points="100,111 107,118 100,125 93,118" fill="var(--spirit-glow)" />
+        <path d="M148,96 Q134,110 132,130 Q144,124 148,96 Z" fill="var(--truku-white)" stroke="var(--ink)" stroke-width="2" />
+        <!-- 工坊長老友善揮手剪影（溫馨簡筆） -->
+        <path d="M62,74 L138,74 L145,132 L55,132 Z" fill="var(--truku-red)" stroke="var(--ink)" stroke-width="2.2" />
+        <polygon points="100,82 115,97 100,112 85,97" fill="var(--truku-white)" stroke="var(--truku-black)" stroke-width="1.8" />
+        <ellipse cx="100" cy="52" rx="22" ry="20" fill="var(--skin-warm)" stroke="var(--ink)" stroke-width="2.2" />
+        <rect x="78" y="34" width="44" height="9" rx="2" fill="var(--truku-black)" stroke="var(--truku-white)" stroke-width="1.5" />
+        <circle cx="92" cy="52" r="2.8" fill="var(--ink)" />
+        <circle cx="108" cy="52" r="2.8" fill="var(--ink)" />
+        <path d="M94,61 Q100,66 106,61" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 6. 遊戲核心邏輯
+    // =========================================================================
+    function selectHero(heroType) {
+      gameState.hero = heroType;
+      const pickHunter = document.getElementById(`pick-hunter`);
+      const pickShaman = document.getElementById(`pick-shaman`);
+      if (pickHunter) pickHunter.classList.toggle(`is-selected`, heroType === `hunter`);
+      if (pickShaman) pickShaman.classList.toggle(`is-selected`, heroType === `shaman`);
+      renderSceneAndHud();
+      saveState();
+    }
+
+    function buildFreshDeck() {
+      const ids = QUESTION_BANK.map(function(q) { return q.id; });
+      return shuffleArray(ids);
+    }
+
+    function drawNextQuestion() {
+      if (!gameState.deck || gameState.deckCursor >= gameState.deck.length) {
+        // Prioritize missed questions first if recycling, else full 50-word shuffle
+        const missedSet = gameState.missedThisRun.slice();
+        const rest = QUESTION_BANK.map(function(q) { return q.id; }).filter(function(id) {
+          return missedSet.indexOf(id) === -1;
+        });
+        gameState.deck = shuffleArray(missedSet).concat(shuffleArray(rest));
+        gameState.deckCursor = 0;
+      }
+      const qId = gameState.deck[gameState.deckCursor];
+      gameState.deckCursor += 1;
+      gameState.currentQuestionId = qId;
+
+      const qObj = QUESTION_BANK.find(function(q) { return q.id === qId; });
+      const rawOpts = [{ text: qObj.correct, isCorrect: true }].concat(
+        qObj.distractors.map(function(d) { return { text: d, isCorrect: false }; })
+      );
+      gameState.currentOptions = shuffleArray(rawOpts);
+      gameState.awaitingNext = false;
+    }
+
+    function startNewGame() {
+      const keepHero = gameState.hero;
+      const keepSound = gameState.soundOn;
+      const keepCodex = gameState.codexStatus || {};
+
+      gameState = cloneState(DEFAULT_STATE);
+      gameState.hero = keepHero;
+      gameState.soundOn = keepSound;
+      gameState.codexStatus = keepCodex;
+      gameState.phase = `battle`;
+      gameState.stageIndex = 0;
+      gameState.enemyHp = STAGES[0].maxHp;
+      gameState.deck = buildFreshDeck();
+      gameState.deckCursor = 0;
+
+      drawNextQuestion();
+      renderAll();
+      saveState();
+    }
+
+    function resumeSavedGame() {
+      if (gameState.phase === `start`) {
+        startNewGame();
+        return;
+      }
+      renderAll();
+    }
+
+    function backToHeroSelect() {
+      gameState.phase = `start`;
+      renderAll();
+      saveState();
+    }
+
+    function handleRestartClick(btn) {
+      if (gameState.phase === `start`) {
+        renderAll();
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再按確認重來`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `重新開始`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const s = btn.querySelector(`span`);
+        if (s) s.textContent = `重新開始`;
+      }
+      startNewGame();
+    }
+
+    function getCurrentAttackPower() {
+      return gameState.baseAtk + (gameState.crystals * 10);
+    }
+
+    function answerQuestion(optIndex) {
+      if (gameState.phase !== `battle` || gameState.awaitingNext) return;
+      const qObj = QUESTION_BANK.find(function(q) { return q.id === gameState.currentQuestionId; });
+      const chosen = gameState.currentOptions[optIndex];
+      if (!qObj || !chosen) return;
+
+      gameState.awaitingNext = true;
+      gameState.totalAnswered += 1;
+
+      const stage = STAGES[gameState.stageIndex];
+      const optionBtns = document.querySelectorAll(`.option-btn`);
+      optionBtns.forEach(function(btn, idx) {
+        btn.disabled = true;
+        const o = gameState.currentOptions[idx];
+        if (o && o.isCorrect) btn.classList.add(`is-correct`);
+        else if (idx === optIndex && !chosen.isCorrect) btn.classList.add(`is-wrong`);
+      });
+
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbHead = document.getElementById(`feedback-headline`);
+      const fbDetail = document.getElementById(`feedback-detail`);
+      const nextBtn = document.getElementById(`btn-next-turn`);
+
+      if (chosen.isCorrect) {
+        gameState.totalCorrect += 1;
+        gameState.combo += 1;
+        if (gameState.combo > gameState.maxCombo) gameState.maxCombo = gameState.combo;
+
+        const comboBonus = gameState.combo >= 2 ? 5 : 0;
+        const dmg = getCurrentAttackPower() + comboBonus;
+        const beadGain = 15 + Math.min(gameState.combo - 1, 4) * 3;
+        gameState.beads += beadGain;
+        gameState.enemyHp = Math.max(0, gameState.enemyHp - dmg);
+        gameState.codexStatus[qObj.id] = `mastered`;
+
+        triggerAttackAnimation(dmg);
+        playFluteAttackSfx();
+
+        if (fbBox && fbHead && fbDetail) {
+          fbBox.className = `feedback-box is-win`;
+          fbHead.textContent = comboBonus > 0
+            ? `連擊 ${gameState.combo}！吹奏獵笛射出暴擊神箭！`
+            : `答對了！吹奏獵笛射出神箭！`;
+          fbDetail.textContent = `對「${stage.shortName}」造成 ${dmg} 點傷害，並獲得 ${beadGain} 顆小米貝珠。（正解：${qObj.correct}）`;
+        }
+        if (nextBtn) {
+          nextBtn.textContent = gameState.enemyHp <= 0
+            ? (gameState.stageIndex === STAGES.length - 1 ? `查看凱旋成績` : `進入部落工坊（過關！）`)
+            : `繼續攻擊（下一題）`;
+        }
+      } else {
+        gameState.combo = 0;
+        if (gameState.missedThisRun.indexOf(qObj.id) === -1) {
+          gameState.missedThisRun.push(qObj.id);
+        }
+        gameState.codexStatus[qObj.id] = `missed`;
+
+        const dmg = stage.attackDmg;
+        gameState.playerHp = Math.max(0, gameState.playerHp - dmg);
+
+        let revived = false;
+        if (gameState.playerHp <= 0 && gameState.feathers > 0) {
+          gameState.feathers -= 1;
+          gameState.playerHp = 50;
+          revived = true;
+        }
+
+        triggerHurtAnimation(dmg, revived);
+        playHurtSfx();
+
+        if (fbBox && fbHead && fbDetail) {
+          fbBox.className = `feedback-box is-hurt`;
+          fbHead.textContent = revived
+            ? `祖靈庇佑！祈福鷹羽護身符發動復活！`
+            : `答錯了！${stage.shortName}發動反擊（-${dmg} HP）`;
+          fbDetail.innerHTML = `正確答案是：<strong>「${escapeHtml(qObj.correct)}」</strong>` +
+            (revived ? ` ・護身符已自動為你恢復至 50 HP！` : ``);
+        }
+        if (nextBtn) {
+          nextBtn.textContent = gameState.playerHp <= 0 ? `查看試煉結果` : `重整旗鼓（下一題）`;
+        }
+      }
+
+      renderSceneAndHud();
+      renderCodexTable();
+      saveState();
+    }
+
+    function advanceBattleTurn() {
+      if (gameState.phase !== `battle` || !gameState.awaitingNext) return;
+
+      if (gameState.playerHp <= 0) {
+        gameState.phase = `summary`;
+        gameState.lastResultWin = false;
+        renderAll();
+        saveState();
+        return;
+      }
+
+      if (gameState.enemyHp <= 0) {
+        const cleared = STAGES[gameState.stageIndex];
+        gameState.clearedStages = Math.max(gameState.clearedStages, gameState.stageIndex + 1);
+        gameState.beads += cleared.rewardClear;
+        playVictorySfx();
+
+        if (gameState.stageIndex >= STAGES.length - 1) {
+          gameState.phase = `summary`;
+          gameState.lastResultWin = true;
+          renderAll();
+          saveState();
+          return;
+        }
+
+        gameState.phase = `shop`;
+        renderAll();
+        saveState();
+        return;
+      }
+
+      drawNextQuestion();
+      renderAll();
+      saveState();
+    }
+
+    function buyItem(itemKey, drinkNow) {
+      const msgEl = document.getElementById(`shop-msg`);
+      if (itemKey === `potion`) {
+        if (gameState.beads < 25) {
+          if (msgEl) msgEl.textContent = `小米貝珠不足（需要 25 貝珠）！`;
+          return;
+        }
+        if (drinkNow) {
+          if (gameState.playerHp >= gameState.playerMaxHp) {
+            if (msgEl) msgEl.textContent = `目前已經是滿血 100 HP，建議選擇「存入行囊」備用喔！`;
+            return;
+          }
+          gameState.beads -= 25;
+          gameState.playerHp = Math.min(gameState.playerMaxHp, gameState.playerHp + 35);
+          playHealSfx();
+          if (msgEl) msgEl.textContent = `喝下山泉水竹筒，生命值恢復至 ${gameState.playerHp} HP！`;
+        } else {
+          if (gameState.potions >= 3) {
+            if (msgEl) msgEl.textContent = `行囊最多只能攜帶 3 瓶山泉水竹筒喔！`;
+            return;
+          }
+          gameState.beads -= 25;
+          gameState.potions += 1;
+          playHealSfx();
+          if (msgEl) msgEl.textContent = `已將 1 瓶山泉水竹筒收入行囊！`;
+        }
+      } else if (itemKey === `bead`) {
+        if (gameState.beads < 35) {
+          if (msgEl) msgEl.textContent = `小米貝珠不足（需要 35 貝珠）！`;
+          return;
+        }
+        gameState.beads -= 35;
+        gameState.crystals += 1;
+        playFluteAttackSfx();
+        if (msgEl) msgEl.textContent = `裝備祖靈琉璃珠！目前基礎攻擊力提升至 ${getCurrentAttackPower()} 點！`;
+      } else if (itemKey === `feather`) {
+        if (gameState.beads < 45) {
+          if (msgEl) msgEl.textContent = `小米貝珠不足（需要 45 貝珠）！`;
+          return;
+        }
+        if (gameState.feathers >= 2) {
+          if (msgEl) msgEl.textContent = `祈福鷹羽護身符最多攜帶 2 枚！`;
+          return;
+        }
+        gameState.beads -= 45;
+        gameState.feathers += 1;
+        playHealSfx();
+        if (msgEl) msgEl.textContent = `獲得 1 枚祈福鷹羽護身符，祖靈將守護你的試煉！`;
+      }
+
+      renderSceneAndHud();
+      renderShopButtons();
+      saveState();
+    }
+
+    function usePotionFromPouch() {
+      if (gameState.potions <= 0 || gameState.playerHp >= gameState.playerMaxHp) return;
+      if (gameState.phase !== `battle` && gameState.phase !== `shop`) return;
+      gameState.potions -= 1;
+      gameState.playerHp = Math.min(gameState.playerMaxHp, gameState.playerHp + 35);
+      playHealSfx();
+      spawnFloatingText(`+35 HP`, `is-heal`);
+      renderSceneAndHud();
+      if (gameState.phase === `shop`) renderShopButtons();
+      saveState();
+    }
+
+    function proceedToNextStage() {
+      if (gameState.phase !== `shop`) return;
+      gameState.stageIndex += 1;
+      gameState.enemyHp = STAGES[gameState.stageIndex].maxHp;
+      gameState.phase = `battle`;
+      drawNextQuestion();
+      renderAll();
+      saveState();
+    }
+
+    // =========================================================================
+    // 7. 視覺動畫與渲染更新
+    // =========================================================================
+    function triggerAttackAnimation(dmg) {
+      const playerWrap = document.getElementById(`player-sprite`);
+      const enemyWrap = document.getElementById(`enemy-sprite`);
+      const arrow = document.getElementById(`projectile-arrow`);
+      if (playerWrap) {
+        playerWrap.classList.add(`is-attacking`);
+        setTimeout(function() { playerWrap.classList.remove(`is-attacking`); }, 320);
+      }
+      if (arrow) {
+        arrow.classList.remove(`is-firing`);
+        void arrow.offsetWidth;
+        arrow.classList.add(`is-firing`);
+      }
+      setTimeout(function() {
+        if (enemyWrap) {
+          enemyWrap.classList.add(`is-hit`);
+          setTimeout(function() { enemyWrap.classList.remove(`is-hit`); }, 440);
+        }
+        spawnFloatingText(`-${dmg}！`, `is-damage-enemy`);
+      }, 240);
+    }
+
+    function triggerHurtAnimation(dmg, revived) {
+      const playerWrap = document.getElementById(`player-sprite`);
+      if (playerWrap) {
+        playerWrap.classList.add(`is-hit`);
+        setTimeout(function() { playerWrap.classList.remove(`is-hit`); }, 440);
+      }
+      spawnFloatingText(revived ? `祖靈復活 +50` : `-${dmg} HP`, revived ? `is-heal` : `is-damage-player`);
+    }
+
+    function spawnFloatingText(text, cls) {
+      const layer = document.getElementById(`fx-layer`);
+      if (!layer) return;
+      const el = document.createElement(`div`);
+      el.className = `float-callout ${cls}`;
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(function() {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 1000);
+    }
+
+    function renderAll() {
+      renderStageRibbon();
+      renderSceneAndHud();
+      renderActiveScreen();
+      renderCodexTable();
+      updateSoundButton();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderStageRibbon() {
+      const nodes = document.querySelectorAll(`.stage-node`);
+      nodes.forEach(function(node, idx) {
+        node.classList.remove(`is-done`, `is-active`);
+        if (idx < gameState.clearedStages) {
+          node.classList.add(`is-done`);
+        } else if (idx === gameState.stageIndex && gameState.phase !== `start`) {
+          node.classList.add(`is-active`);
+        } else if (idx === 0 && gameState.phase === `start`) {
+          node.classList.add(`is-active`);
+        }
+      });
+    }
+
+    function renderSceneAndHud() {
+      const stage = STAGES[gameState.stageIndex] || STAGES[0];
+      const playerName = gameState.hero === `shaman` ? `少女巫師學徒・莉瓦` : `少年獵人・達固`;
+
+      const pNameEl = document.getElementById(`hud-player-name`);
+      const pHpText = document.getElementById(`hud-player-hp-text`);
+      const pHpFill = document.getElementById(`player-hp-fill`);
+      const pHpWrap = document.getElementById(`player-hp-bar-wrap`);
+      if (pNameEl) pNameEl.textContent = playerName;
+      if (pHpText) pHpText.textContent = `${gameState.playerHp} / ${gameState.playerMaxHp} HP`;
+      const pPct = Math.max(0, Math.min(100, Math.round((gameState.playerHp / gameState.playerMaxHp) * 100)));
+      if (pHpFill) {
+        pHpFill.style.width = `${pPct}%`;
+        pHpFill.classList.remove(`is-mid`, `is-low`);
+        if (pPct <= 30) pHpFill.classList.add(`is-low`);
+        else if (pPct <= 60) pHpFill.classList.add(`is-mid`);
+      }
+      if (pHpWrap) pHpWrap.setAttribute(`aria-valuenow`, String(gameState.playerHp));
+
+      const beadsEl = document.getElementById(`hud-beads-val`);
+      const atkEl = document.getElementById(`hud-atk-val`);
+      const comboEl = document.getElementById(`hud-combo-val`);
+      if (beadsEl) beadsEl.textContent = String(gameState.beads);
+      if (atkEl) atkEl.textContent = String(getCurrentAttackPower());
+      if (comboEl) comboEl.textContent = String(gameState.combo);
+
+      const centerBadge = document.getElementById(`hud-stage-badge`);
+      if (centerBadge) {
+        if (gameState.phase === `start`) centerBadge.textContent = `部落出發整備`;
+        else if (gameState.phase === `shop`) centerBadge.textContent = `部落工坊・獵寮`;
+        else if (gameState.phase === `summary`) centerBadge.textContent = gameState.lastResultWin ? `試煉凱旋` : `試煉休養`;
+        else centerBadge.textContent = `第 ${stage.stageNum} 關 / 5`;
+      }
+
+      const eNameEl = document.getElementById(`hud-enemy-name`);
+      const eHpText = document.getElementById(`hud-enemy-hp-text`);
+      const eHpFill = document.getElementById(`enemy-hp-fill`);
+      const eHpWrap = document.getElementById(`enemy-hp-bar-wrap`);
+      const eTrait = document.getElementById(`hud-enemy-trait`);
+      const eDmg = document.getElementById(`hud-enemy-dmg`);
+      const shownEnemyHp = gameState.phase === `start` ? stage.maxHp : gameState.enemyHp;
+      if (eNameEl) eNameEl.textContent = stage.name;
+      if (eHpText) eHpText.textContent = `${shownEnemyHp} / ${stage.maxHp} HP`;
+      const ePct = Math.max(0, Math.min(100, Math.round((shownEnemyHp / stage.maxHp) * 100)));
+      if (eHpFill) eHpFill.style.width = `${ePct}%`;
+      if (eHpWrap) {
+        eHpWrap.setAttribute(`aria-valuemax`, String(stage.maxHp));
+        eHpWrap.setAttribute(`aria-valuenow`, String(shownEnemyHp));
+      }
+      if (eTrait) eTrait.textContent = stage.trait;
+      if (eDmg) eDmg.textContent = `反擊：-${stage.attackDmg} HP`;
+
+      // Scene Background & Actors
+      const bgLayer = document.getElementById(`scene-bg-layer`);
+      if (bgLayer) bgLayer.innerHTML = getSceneBackgroundSvg(gameState.phase, stage.stageNum);
+
+      const pSprite = document.getElementById(`player-sprite`);
+      if (pSprite) pSprite.innerHTML = getHeroSvg(gameState.hero);
+
+      const eSprite = document.getElementById(`enemy-sprite`);
+      if (eSprite) {
+        if (gameState.phase === `shop`) {
+          eSprite.innerHTML = getWorkshopMasterSvg();
+          eSprite.classList.remove(`is-defeated`);
+        } else {
+          eSprite.innerHTML = getBeastSvg(stage.stageNum);
+          eSprite.classList.toggle(`is-defeated`, gameState.phase === `battle` && gameState.enemyHp <= 0);
+        }
+      }
+
+      // Pouch bar
+      const potVal = document.getElementById(`pouch-potion-val`);
+      const beadVal = document.getElementById(`pouch-bead-val`);
+      const feaVal = document.getElementById(`pouch-feather-val`);
+      const usePotBtn = document.getElementById(`btn-use-potion`);
+      if (potVal) potVal.textContent = String(gameState.potions);
+      if (beadVal) beadVal.textContent = String(gameState.crystals);
+      if (feaVal) feaVal.textContent = String(gameState.feathers);
+      if (usePotBtn) {
+        const canDrink = gameState.potions > 0 && gameState.playerHp < gameState.playerMaxHp && (gameState.phase === `battle` || gameState.phase === `shop`);
+        usePotBtn.disabled = !canDrink;
+      }
+
+      const masteredCount = Object.keys(gameState.codexStatus).filter(function(k) {
+        return gameState.codexStatus[k] === `mastered`;
+      }).length;
+      const qCounter = document.getElementById(`question-counter-badge`);
+      if (qCounter) qCounter.textContent = `已熟記詞彙：${masteredCount} / 50 題`;
+    }
+
+    function renderActiveScreen() {
+      const sStart = document.getElementById(`screen-start`);
+      const sBattle = document.getElementById(`screen-battle`);
+      const sShop = document.getElementById(`screen-shop`);
+      const sSummary = document.getElementById(`screen-summary`);
+      [sStart, sBattle, sShop, sSummary].forEach(function(el) {
+        if (el) el.classList.add(`is-hidden`);
+      });
+
+      if (gameState.phase === `start`) {
+        if (sStart) sStart.classList.remove(`is-hidden`);
+        const pickHunter = document.getElementById(`pick-hunter`);
+        const pickShaman = document.getElementById(`pick-shaman`);
+        if (pickHunter) pickHunter.classList.toggle(`is-selected`, gameState.hero === `hunter`);
+        if (pickShaman) pickShaman.classList.toggle(`is-selected`, gameState.hero === `shaman`);
+        const prevH = document.getElementById(`preview-hunter`);
+        const prevS = document.getElementById(`preview-shaman`);
+        if (prevH) prevH.innerHTML = getHeroSvg(`hunter`);
+        if (prevS) prevS.innerHTML = getHeroSvg(`shaman`);
+      } else if (gameState.phase === `battle`) {
+        if (sBattle) sBattle.classList.remove(`is-hidden`);
+        renderBattleQuestion();
+      } else if (gameState.phase === `shop`) {
+        if (sShop) sShop.classList.remove(`is-hidden`);
+        renderShopScreen();
+      } else if (gameState.phase === `summary`) {
+        if (sSummary) sSummary.classList.remove(`is-hidden`);
+        renderSummaryScreen();
+      }
+    }
+
+    function renderBattleQuestion() {
+      const stage = STAGES[gameState.stageIndex];
+      const qObj = QUESTION_BANK.find(function(q) { return q.id === gameState.currentQuestionId; });
+      if (!qObj) return;
+
+      const kicker = document.getElementById(`battle-kicker`);
+      const subtitle = document.getElementById(`battle-subtitle`);
+      const qText = document.getElementById(`question-text`);
+      const optGrid = document.getElementById(`options-grid`);
+      const fbBox = document.getElementById(`feedback-box`);
+
+      if (kicker) kicker.textContent = `${stage.name}・第 ${gameState.totalAnswered + (gameState.awaitingNext ? 0 : 1)} 題`;
+      if (subtitle) subtitle.textContent = stage.intro;
+      if (qText) qText.textContent = qObj.prompt;
+      if (fbBox && !gameState.awaitingNext) fbBox.classList.add(`is-hidden`);
+
+      if (optGrid) {
+        const keys = [`A`, `B`, `C`, `D`];
+        optGrid.innerHTML = gameState.currentOptions.map(function(opt, idx) {
+          return `<button type="button" class="option-btn" onclick="answerQuestion(${idx})">
+            <span class="option-key">${keys[idx]}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>`;
+        }).join(``);
+      }
+    }
+
+    function renderShopScreen() {
+      const cleared = STAGES[gameState.stageIndex];
+      const nextStage = STAGES[gameState.stageIndex + 1];
+      const iconPot = document.getElementById(`shop-icon-potion`);
+      const iconBead = document.getElementById(`shop-icon-bead`);
+      const iconFea = document.getElementById(`shop-icon-feather`);
+      if (iconPot) iconPot.innerHTML = getItemIconSvg(`potion`);
+      if (iconBead) iconBead.innerHTML = getItemIconSvg(`bead`);
+      if (iconFea) iconFea.innerHTML = getItemIconSvg(`feather`);
+
+      const welcome = document.getElementById(`shop-welcome`);
+      if (welcome) {
+        welcome.textContent = `恭喜擊退「${cleared.shortName}」，獲得過關獎勵 +${cleared.rewardClear} 顆小米貝珠！在溫暖的獵寮火塘邊整理裝備，準備迎戰「${nextStage.name}」吧。`;
+      }
+      const msgEl = document.getElementById(`shop-msg`);
+      if (msgEl) msgEl.textContent = ``;
+      const nextBtnText = document.getElementById(`next-stage-btn-text`);
+      if (nextBtnText && nextStage) {
+        nextBtnText.textContent = `整備完成・前往 ${nextStage.name}`;
+      }
+      renderShopButtons();
+    }
+
+    function renderShopButtons() {
+      const beadsEl = document.getElementById(`shop-beads-val`);
+      if (beadsEl) beadsEl.textContent = String(gameState.beads);
+
+      const bPotNow = document.getElementById(`buy-potion-now`);
+      const bPotBag = document.getElementById(`buy-potion-bag`);
+      const bBead = document.getElementById(`buy-bead`);
+      const bFea = document.getElementById(`buy-feather`);
+
+      if (bPotNow) bPotNow.disabled = gameState.beads < 25 || gameState.playerHp >= gameState.playerMaxHp;
+      if (bPotBag) bPotBag.disabled = gameState.beads < 25 || gameState.potions >= 3;
+      if (bBead) bBead.disabled = gameState.beads < 35;
+      if (bFea) bFea.disabled = gameState.beads < 45 || gameState.feathers >= 2;
+    }
+
+    function renderSummaryScreen() {
+      const win = gameState.lastResultWin;
+      const kicker = document.getElementById(`summary-kicker`);
+      const title = document.getElementById(`summary-title`);
+      const badge = document.getElementById(`summary-rank-badge`);
+      const story = document.getElementById(`summary-story`);
+
+      const acc = gameState.totalAnswered > 0
+        ? Math.round((gameState.totalCorrect / gameState.totalAnswered) * 100)
+        : 0;
+
+      if (win) {
+        const rank = acc >= 90 ? `S 級祖靈大勇士` : acc >= 75 ? `A 級山林勇者` : `B 級部落見習士`;
+        if (kicker) kicker.textContent = `五關全破・試煉圓滿`;
+        if (title) title.textContent = `Mhuway！恭喜完成五關祖靈試煉！`;
+        if (badge) badge.textContent = rank;
+        if (story) story.textContent = `你以勇氣與太魯閣語的智慧通過五位神獸的考驗，祖靈之眼為你綻放燦爛光芒！`;
+      } else {
+        if (kicker) kicker.textContent = `試煉暫歇・獵寮休養`;
+        if (title) title.textContent = `勇士辛苦了，回到部落再出發！`;
+        if (badge) badge.textContent = `突破 ${gameState.clearedStages} 關`;
+        if (story) story.textContent = `每一次答錯都是認識太魯閣語的好機會，看看下方需要複習的單字，隨時滿血重新挑戰！`;
+      }
+
+      const sStages = document.getElementById(`sum-stages`);
+      const sAcc = document.getElementById(`sum-accuracy`);
+      const sCombo = document.getElementById(`sum-combo`);
+      const sHpBeads = document.getElementById(`sum-hp-beads`);
+      if (sStages) sStages.textContent = `${gameState.clearedStages} / 5`;
+      if (sAcc) sAcc.textContent = `${acc}% (${gameState.totalCorrect}/${gameState.totalAnswered})`;
+      if (sCombo) sCombo.textContent = `${gameState.maxCombo} 連擊`;
+      if (sHpBeads) sHpBeads.textContent = `${gameState.playerHp} HP / ${gameState.beads} 珠`;
+
+      const missedSection = document.getElementById(`missed-review-section`);
+      const missedList = document.getElementById(`missed-review-list`);
+      if (missedList && missedSection) {
+        if (gameState.missedThisRun.length === 0) {
+          missedList.innerHTML = `<div class="review-item" style="background: var(--positive-bg); border-color: var(--positive);">
+            <span class="review-meaning">太厲害了！本趟試煉零失誤全對通關！</span>
+            <span class="review-word">Embiyax！</span>
+          </div>`;
+        } else {
+          missedList.innerHTML = gameState.missedThisRun.map(function(id) {
+            const q = QUESTION_BANK.find(function(item) { return item.id === id; });
+            if (!q) return ``;
+            return `<div class="review-item">
+              <span class="review-word">${escapeHtml(q.prompt)}</span>
+              <span class="review-meaning">${escapeHtml(q.correct)}</span>
+            </div>`;
+          }).join(``);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. 50 題單字圖鑑 & CSV 匯出
+    // =========================================================================
+    function toggleCodex() {
+      codexOpen = !codexOpen;
+      const panel = document.getElementById(`codex-panel`);
+      if (panel) panel.classList.toggle(`is-hidden`, !codexOpen);
+      if (codexOpen) renderCodexTable();
+    }
+
+    function renderCodexTable() {
+      const tbody = document.getElementById(`codex-tbody`);
+      if (!tbody) return;
+      const searchEl = document.getElementById(`codex-search`);
+      const filterEl = document.getElementById(`codex-filter`);
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filter = filterEl ? filterEl.value : `all`;
+
+      const rows = QUESTION_BANK.filter(function(q) {
+        const st = gameState.codexStatus[q.id] || `unseen`;
+        if (filter !== `all` && st !== filter) return false;
+        if (query && q.prompt.toLowerCase().indexOf(query) === -1 && q.correct.toLowerCase().indexOf(query) === -1) {
+          return false;
+        }
+        return true;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--on-surface-variant); padding: var(--space-lg);">沒有符合條件的單字，請試著清除搜尋關鍵字或切換篩選條件。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(q) {
+        const st = gameState.codexStatus[q.id] || `unseen`;
+        const stLabel = st === `mastered` ? `已答對熟記` : st === `missed` ? `待複習` : `尚未挑戰`;
+        return `<tr>
+          <td>${q.id}</td>
+          <td>${escapeHtml(q.prompt)}</td>
+          <td><strong>${escapeHtml(q.correct)}</strong></td>
+          <td><span class="codex-status-tag is-${st}">${stLabel}</span></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function exportSummaryCsv() {
+      const acc = gameState.totalAnswered > 0 ? Math.round((gameState.totalCorrect / gameState.totalAnswered) * 100) : 0;
+      const lines = [
+        `項目,數值`,
+        `勇士角色,${gameState.hero === `shaman` ? `少女巫師學徒莉瓦` : `少年獵人達固`}`,
+        `通過關卡,${gameState.clearedStages}/5`,
+        `答對題數,${gameState.totalCorrect}/${gameState.totalAnswered}`,
+        `正確率,${acc}%`,
+        `最高連擊,${gameState.maxCombo}`,
+        `剩餘HP,${gameState.playerHp}`,
+        `剩餘小米貝珠,${gameState.beads}`,
+        ``,
+        `待複習題目,正確答案`
+      ];
+      gameState.missedThisRun.forEach(function(id) {
+        const q = QUESTION_BANK.find(function(item) { return item.id === id; });
+        if (q) lines.push(`"${q.prompt.replace(/"/g, `""`)}","${q.correct.replace(/"/g, `""`)}"`);
+      });
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `truku_rpg_result.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `truku_rpg_result.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // 9. Notebook App Shim 狀態持久化與初始化
+    // =========================================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(gameState);
+        } catch (err) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.phase) {
+            gameState = Object.assign(cloneState(DEFAULT_STATE), saved);
+            if (gameState.phase === `battle` && gameState.awaitingNext) {
+              if (gameState.playerHp <= 0) {
+                gameState.phase = `summary`;
+                gameState.lastResultWin = false;
+                gameState.awaitingNext = false;
+              } else if (gameState.enemyHp <= 0) {
+                if (gameState.stageIndex >= STAGES.length - 1) {
+                  gameState.phase = `summary`;
+                  gameState.lastResultWin = true;
+                  gameState.awaitingNext = false;
+                } else {
+                  gameState.phase = `shop`;
+                  gameState.awaitingNext = false;
+                }
+              } else {
+                drawNextQuestion();
+              }
+            }
+            if (gameState.phase === `battle` || gameState.phase === `shop`) {
+              const resumeBtn = document.getElementById(`btn-resume`);
+              const resumeLabel = document.getElementById(`resume-label`);
+              if (resumeBtn && resumeLabel) {
+                resumeBtn.classList.remove(`is-hidden`);
+                resumeLabel.textContent = `繼續上次進度（第 ${gameState.stageIndex + 1} 關・${gameState.playerHp} HP）`;
+              }
+            }
+          }
+        } catch (err) {
+          // Fallback to fresh state
+        }
+      }
+
+      // Keyboard shortcut support (1-4 for options, Enter/Space for next turn)
+      document.addEventListener(`keydown`, function(e) {
+        if (gameState.phase !== `battle`) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+        if (activeTag === `INPUT` || activeTag === `SELECT`) return;
+
+        if (!gameState.awaitingNext) {
+          if (e.key === `1`) answerQuestion(0);
+          else if (e.key === `2`) answerQuestion(1);
+          else if (e.key === `3`) answerQuestion(2);
+          else if (e.key === `4`) answerQuestion(3);
+        } else if (e.key === `Enter` || e.key === ` `) {
+          e.preventDefault();
+          advanceBattleTurn();
+        }
+      });
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
